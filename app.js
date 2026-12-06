@@ -1,7 +1,9 @@
 (function () {
   "use strict";
 
-  const TG_BASE_URL = "https://t.me/ТВОЙ_НИК";
+  const TG_BASE_URL = "https://t.me/Asdfgagd";
+  const MAX_BASE_URL =
+    "https://max.ru/u/f9LHodD0cOLWAisSRVOoLFoD-rRyj6ZUgW0k7usoQcEBp4lF1fAaYKa2UgM";
   const prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -13,6 +15,7 @@
       kicker: "01 / МНОГОСТРАНИЧНЫЙ КАТАЛОГ · УРАЛ",
       title: "Бани «Саубаныч»",
       briefTopic: "Сайты и каталоги с 3D и моушном",
+      demoUrl: "./demos/saubanych-banya/",
       summary:
         "Журнальный многостраничный сайт-витрина для производителя бань из уральского леса. Реальный прайс линейки «Сильва», размеры срубов и каркасов, интерактивный выбор комплектаций, фотогалереи и живые отзывы клиентов из 2ГИС (рейтинг 4.6★).",
       views: [
@@ -32,6 +35,7 @@
       kicker: "02 / SPECIALTY КОФЕЙНЯ · ЧЕЛЯБИНСК",
       title: "Botanica Coffee",
       briefTopic: "Сайты и каталоги с 3D и моушном",
+      demoUrl: "./demos/botanica-coffee/",
       summary:
         "Editorial-витрина городской кофейни на 56 реальных позиций бара и десертов. Главная фишка — конструктор предзаказа «Заберу по пути», подбор напитка по вкусу и живая Canvas-анимация 60 FPS без комиссий агрегаторов доставки.",
       views: [
@@ -51,6 +55,7 @@
       kicker: "03 / ДЕТЕЙЛИНГ-ЦЕНТР · ПРОСПЕКТ ПОБЕДЫ",
       title: "Sauber Auto",
       briefTopic: "Сайты и каталоги с 3D и моушном",
+      demoUrl: "./demos/sauber-auto/",
       summary:
         "Инженерный уход за кузовом и салоном для детейлинг-мойки на пр. Победы, 285Б: интерактивные слайдеры «До и после», 8 программ ухода (полировка, защита Soft99, кожа Crema Pelle, шиномонтаж), реальные фото работ и запись в WhatsApp.",
       views: [
@@ -70,6 +75,7 @@
       kicker: "04 / АРХИТЕКТУРА И СТРОИТЕЛЬСТВО · КОНЦЕПТ",
       title: "Auren Frame",
       briefTopic: "Сайты и каталоги с 3D и моушном",
+      demoUrl: "./demos/auren-frame/",
       summary:
         "Премиальный сайт загородного строительства в эстетике Dark Architectural Glass: глубокий обсидиановый фон, сверхлёгкая типографика Manrope 200/300, матовые стеклянные карточки метрик, фильтры домов, 3D-планировка и калькулятор комплектаций.",
       views: [
@@ -844,13 +850,21 @@
           <div class="case-tags case-tags--dark" style="margin-bottom: 20px;">
             ${data.stack.map((s) => `<span>${s}</span>`).join("")}
           </div>
-          <button
-            type="button"
-            class="btn btn-primary btn-full"
-            data-jump-brief="${data.briefTopic}"
-          >
-            Хочу похожий проект ↗
-          </button>
+          <div class="case-modal-actions">
+            ${
+              data.demoUrl
+                ? `<a href="${data.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-full"><span>Открыть живой сайт</span><span aria-hidden="true">↗</span></a>`
+                : ""
+            }
+            <button
+              type="button"
+              class="btn btn-primary btn-full"
+              data-jump-brief="${data.briefTopic}"
+            >
+              <span>Хочу похожий проект</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -888,6 +902,7 @@
     const detailsInput = document.getElementById("brief-details");
     const previewEl = document.getElementById("brief-draft-preview");
     const tgLinkEl = document.getElementById("brief-tg-link");
+    const maxLinkEl = document.getElementById("brief-max-link");
 
     if (!previewEl || !tgLinkEl) return;
 
@@ -906,6 +921,9 @@
 
     previewEl.textContent = text;
     tgLinkEl.href = `${TG_BASE_URL}?text=${encodeURIComponent(text)}`;
+    if (maxLinkEl) {
+      maxLinkEl.href = MAX_BASE_URL;
+    }
   }
 
   function openBriefModal(preselectedTopic) {
@@ -994,6 +1012,16 @@
           setTimeout(() => (copyBtn.textContent = "Скопировать"), 1800);
         } catch {
           copyBtn.textContent = "Выделите текст";
+        }
+      });
+    }
+
+    const maxLinkEl = document.getElementById("brief-max-link");
+    if (maxLinkEl) {
+      maxLinkEl.addEventListener("click", () => {
+        const preview = document.getElementById("brief-draft-preview");
+        if (preview && navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(preview.textContent).catch(() => {});
         }
       });
     }

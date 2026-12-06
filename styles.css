@@ -465,6 +465,80 @@ main {
   width: 100%;
 }
 
+/* Circular Messenger Avatar Buttons (Telegram & MAX) */
+.messenger-circles {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.messenger-circles--drawer {
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.messenger-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+  transition: transform 0.25s var(--ease-editorial), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.messenger-circle:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
+}
+
+.messenger-circle--sm {
+  width: 42px;
+  height: 42px;
+}
+
+.messenger-circle--xs {
+  width: 24px;
+  height: 24px;
+  border: none;
+  box-shadow: none;
+}
+
+.messenger-circle--tg {
+  background: linear-gradient(145deg, #2aabee 0%, #229ed9 100%);
+}
+
+.messenger-circle--max {
+  background: linear-gradient(135deg, #3b82f6 0%, #6d28d9 58%, #9333ea 100%);
+}
+
+.messenger-svg {
+  width: 54%;
+  height: 54%;
+  display: block;
+}
+
+.messenger-circle--xs .messenger-svg {
+  width: 62%;
+  height: 62%;
+}
+
+.btn-messenger {
+  padding: 12px 18px;
+  background: #17171d;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+}
+
+.btn-messenger:hover {
+  background: #202028;
+  border-color: var(--crimson);
+}
+
 /* ==========================================================================
    SCREEN 1: HERO SECTION
    ========================================================================== */
@@ -1954,7 +2028,8 @@ main {
 .cta-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  align-items: center;
+  gap: 16px;
 }
 
 .site-footer {
@@ -1965,6 +2040,13 @@ main {
   gap: 18px;
   padding-top: 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
 }
 
 .footer-brand {
@@ -2248,6 +2330,17 @@ main {
   grid-template-columns: 1.2fr 0.8fr;
   gap: 24px;
   margin-bottom: 24px;
+}
+
+.case-modal-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.brief-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .case-modal-subtitle {
@@ -2544,12 +2637,21 @@ main {
 
   .cta-actions {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
+  }
+
+  .brief-actions {
+    grid-template-columns: 1fr;
   }
 
   .site-footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-right {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
