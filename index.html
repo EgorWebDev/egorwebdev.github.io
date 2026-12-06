@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08080A" />
+  <title>Egor — Сайты с 3D, Telegram-боты, Mini Apps и VPN-сервисы под ключ</title>
+  <meta
+    name="description"
+    content="Персональное портфолио Egor: разработка сайтов и каталогов с WebGL, Telegram-ботов, Mini Apps и VPN-сервисов на чистом коде без ежемесячной аренды конструкторов."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Unbounded:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fullscreen GLSL Perlin Ink Transition Canvas -->
+  <canvas id="ink-transition-canvas" class="ink-transition-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Minimal Header -->
+  <header class="site-header" id="site-header" data-theme="dark">
+    <div class="header-inner">
+      <a href="#hero" class="brand-signature" aria-label="Egor — наверх">
+        <svg
+          class="signature-svg signature-svg--header"
+          viewBox="0 0 160 56"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            class="sig-stroke sig-stroke--1"
+            pathLength="1"
+            d="M 38 12 C 26 9, 13 14, 15 22 C 16 27, 25 27, 30 25 C 21 27, 10 34, 11 41 C 12 48, 28 46, 40 37"
+          />
+          <path
+            class="sig-stroke sig-stroke--2"
+            pathLength="1"
+            d="M 56 29 C 49 26, 41 31, 42 37 C 43 42, 51 41, 56 34 L 54 49 C 52 54, 42 54, 40 49 C 39 45, 50 41, 62 36 C 66 30, 75 28, 77 34 C 79 39, 69 42, 65 36 C 63 32, 70 29, 79 34 L 87 25 L 86 39 C 86 33, 91 25, 100 26 C 106 27, 115 29, 129 27"
+          />
+          <path
+            class="sig-stroke sig-stroke--3"
+            pathLength="1"
+            d="M 14 49 Q 66 43 134 45"
+          />
+        </svg>
+        <span class="sr-only">Egor</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#works" class="nav-link">Работы</a>
+        <a href="#services" class="nav-link">Направления</a>
+        <a href="#process" class="nav-link">Процесс</a>
+        <a href="#contact" class="nav-link">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-cta" data-open-brief>
+          <span>Обсудить</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button
+          type="button"
+          class="burger-btn"
+          id="burger-btn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer-nav" aria-label="Мобильное меню">
+      <a href="#works" class="mobile-nav-link">01 · Работы</a>
+      <a href="#services" class="mobile-nav-link">02 · Направления</a>
+      <a href="#process" class="mobile-nav-link">03 · От идеи до запуска</a>
+      <a href="#contact" class="mobile-nav-link">04 · Контакты</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <button type="button" class="btn btn-primary btn-full" data-open-brief>
+        Обсудить проект
+      </button>
+      <a
+        href="https://t.me/ТВОЙ_НИК"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline btn-full"
+      >
+        Написать в Telegram ↗
+      </a>
+    </div>
+  </div>
+
+  <main id="smooth-wrapper">
+    <!-- ===================================================================
+         ACT 0: HERO (WebGL 3D Filmstrip + Obsidian/Crimson Shader)
+         =================================================================== -->
+    <div class="world-act is-active" data-act="0" data-theme="dark">
+      <section id="hero" class="hero-section">
+        <div id="hero-webgl" class="hero-webgl" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="container hero-container">
+          <div class="hero-content">
+            <h1 class="hero-title" data-hero-anim>
+              ДЕЛАЮ САЙТЫ И СЕРВИСЫ ДЛЯ БИЗНЕСА. С ЗАЯВКАМИ, ОПЛАТОЙ И 3D.
+            </h1>
+
+            <p class="hero-subtitle" data-hero-anim>
+              От каталогов и лендингов с WebGL до Telegram-ботов, Mini Apps и VPN-сервисов.
+              Пишу чистый код без ежемесячной аренды конструкторов.
+            </p>
+
+            <div class="hero-actions" data-hero-anim>
+              <a href="#works" class="btn btn-primary">
+                <span>Смотреть работы</span>
+                <span class="btn-arrow" aria-hidden="true">↓</span>
+              </a>
+              <button type="button" class="btn btn-outline" data-open-brief>
+                <span>Обсудить проект</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         ACT 1: ИЗБРАННЫЕ РАБОТЫ (5 Real Cases, Dark Obsidian Showcase)
+         =================================================================== -->
+    <div class="world-act" data-act="1" data-theme="dark">
+      <section id="works" class="works-section">
+      <div class="container">
+        <div class="section-head section-head--dark" data-reveal>
+          <div class="section-head-left">
+            <h2 class="section-title section-title--white">ИЗБРАННЫЕ РАБОТЫ</h2>
+          </div>
+          <p class="section-meta section-meta--dark">
+            5 реальных проектов · кликните по карточке для подробного разбора
+          </p>
+        </div>
+
+        <div class="works-grid">
+          <!-- CASE 01: Бани «Саубаныч» — Full-Width Monumental Flagship -->
+          <article
+            class="case-card case-card--flagship tilt-card"
+            data-case="saubanych"
+            data-reveal
+            tabindex="0"
+            role="button"
+            aria-label="Открыть кейс Бани Саубаныч"
+          >
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="flagship-layout">
+              <div class="flagship-media">
+                <div class="browser-frame browser-frame--dark" data-parallax-box>
+                  <div class="browser-bar">
+                    <div class="browser-dots"><span></span><span></span><span></span></div>
+                    <span class="browser-url">saubanich-banya.ru</span>
+                  </div>
+                  <div class="browser-viewport">
+                    <img
+                      src="./img/cases/saubanych_hero.png"
+                      alt="Главная страница сайта Бани Саубаныч"
+                      class="parallax-media"
+                      loading="eager"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="flagship-info">
+                <div class="case-top-row">
+                  <span class="case-index">01</span>
+                </div>
+                <h3 class="case-title">Бани «Саубаныч»</h3>
+                <p class="case-desc">
+                  Журнальный каталог бань из уральского леса с реальными ценами, размерами
+                  линейки «Сильва», фотогалереями комплектаций и живыми отзывами покупателей
+                  из 2ГИС.
+                </p>
+
+                <div class="case-metrics">
+                  <div class="metric-item">
+                    <span class="metric-value">от 280 000 ₽</span>
+                    <span class="metric-label">реальный прайс</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-value">4.6 ★</span>
+                    <span class="metric-label">рейтинг в 2ГИС</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-value">6 страниц</span>
+                    <span class="metric-label">Lenis + GSAP</span>
+                  </div>
+                </div>
+
+                <div class="case-cta-row">
+                  <span class="case-link">Смотреть разбор кейса ↗</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 02: Botanica Coffee — 7-col Asymmetric Editorial Showcase -->
+          <article
+            class="case-card case-card--botanica tilt-card"
+            data-case="botanica"
+            data-reveal
+            tabindex="0"
+            role="button"
+            aria-label="Открыть кейс Botanica Coffee"
+          >
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="case-top-row">
+              <span class="case-index">02</span>
+            </div>
+
+            <div class="botanica-stage">
+              <div class="browser-frame browser-frame--dark">
+                <div class="browser-bar">
+                  <div class="browser-dots"><span></span><span></span><span></span></div>
+                  <span class="browser-url">botanica-coffee.ru</span>
+                </div>
+                <div class="browser-viewport browser-viewport--16x10">
+                  <img
+                    src="./img/cases/botanica_desktop.jpg"
+                    alt="Десктопная витрина кофейни Botanica Coffee"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="case-body">
+              <h3 class="case-title">Botanica Coffee</h3>
+              <p class="case-desc">
+                Витрина кофейни на 56 позиций меню с конструктором предзаказа «Заберу по пути»,
+                живым подбором напитков и 60 FPS Canvas-анимацией без комиссий агрегаторов.
+              </p>
+              <div class="case-tags case-tags--dark">
+                <span>56 позиций</span>
+                <span>Предзаказ</span>
+                <span>Canvas 60 FPS</span>
+              </div>
+              <span class="case-link case-link--light">Разбор кейса ↗</span>
+            </div>
+          </article>
+
+          <!-- CASE 03: Sauber Auto — 5-col Obsidian Vertical Engineering Card -->
+          <article
+            class="case-card case-card--sauber tilt-card"
+            data-case="sauber"
+            data-reveal
+            tabindex="0"
+            role="button"
+            aria-label="Открыть кейс Sauber Auto"
+          >
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="case-top-row">
+              <span class="case-index case-index--red">03</span>
+            </div>
+
+            <div class="sauber-stage">
+              <div class="browser-frame browser-frame--dark">
+                <div class="browser-bar">
+                  <div class="browser-dots"><span></span><span></span><span></span></div>
+                  <span class="browser-url">sauber-detailing.ru</span>
+                </div>
+                <div class="browser-viewport browser-viewport--16x10">
+                  <img
+                    src="./img/cases/sauber_hero.jpg"
+                    alt="Десктопный экран детейлинг-центра Sauber Auto"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="case-body">
+              <h3 class="case-title">Sauber Auto</h3>
+              <p class="case-desc">
+                Инженерный уход за кузовом и салоном: интерактивные слайдеры «До и после»,
+                8 программ (полировка, защита Soft99, уход за кожей Crema Pelle) и запись в WhatsApp.
+              </p>
+              <div class="case-tags case-tags--dark">
+                <span>До / После</span>
+                <span>8 программ</span>
+                <span>Soft99 · Crema Pelle</span>
+              </div>
+              <span class="case-link case-link--light">Разбор кейса ↗</span>
+            </div>
+          </article>
+
+          <!-- CASE 04: Auren Frame — 6-col Dark Architectural Glass Card -->
+          <article
+            class="case-card case-card--auren tilt-card"
+            data-case="auren"
+            data-reveal
+            tabindex="0"
+            role="button"
+            aria-label="Открыть кейс Auren Frame"
+          >
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="case-top-row">
+              <span class="case-index">04</span>
+            </div>
+
+            <div class="auren-stage">
+              <div class="browser-frame browser-frame--dark">
+                <div class="browser-bar">
+                  <div class="browser-dots"><span></span><span></span><span></span></div>
+                  <span class="browser-url">auren-frame.ru</span>
+                </div>
+                <div class="browser-viewport browser-viewport--16x10">
+                  <img
+                    src="./img/cases/auren_desktop.png"
+                    alt="Auren Frame — премиальное загородное строительство"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="case-body">
+              <h3 class="case-title">Auren Frame</h3>
+              <p class="case-desc">
+                Премиальный концепт загородного строительства в эстетике Dark Architectural Glass
+                с интерактивной 3D-планировкой, фильтрами домов и калькулятором сметы.
+              </p>
+              <div class="case-tags case-tags--dark">
+                <span>3D-планировка</span>
+                <span>Смета онлайн</span>
+                <span>Frosted UI</span>
+              </div>
+              <span class="case-link case-link--light">Разбор кейса ↗</span>
+            </div>
+          </article>
+
+          <!-- CASE 05: VPN-сервис под ключ — 6-col Card with LIVE Interactive Widget -->
+          <article
+            class="case-card case-card--vpn tilt-card"
+            data-case="vpn"
+            data-reveal
+          >
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="case-top-row">
+              <span class="case-index case-index--red">05</span>
+            </div>
+
+            <!-- Live Interactive VPN Client Interface -->
+            <div class="vpn-widget" id="vpn-widget" data-stop-modal>
+              <div class="vpn-header">
+                <div class="vpn-status" id="vpn-status">
+                  <span class="vpn-status-dot" id="vpn-status-dot"></span>
+                  <span class="vpn-status-text" id="vpn-status-text">Готов к подключению</span>
+                </div>
+                <div class="vpn-proto-switch" role="group" aria-label="Выбор протокола">
+                  <button type="button" class="vpn-proto-btn is-active" data-vpn-proto="WireGuard">
+                    WireGuard
+                  </button>
+                  <button type="button" class="vpn-proto-btn" data-vpn-proto="VLESS">
+                    VLESS
+                  </button>
+                </div>
+              </div>
+
+              <div class="vpn-core">
+                <button
+                  type="button"
+                  class="vpn-power-btn"
+                  id="vpn-connect-btn"
+                  aria-pressed="false"
+                >
+                  <span class="vpn-power-ring"></span>
+                  <svg class="vpn-power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v10" stroke-linecap="round" />
+                    <path d="M18.36 6.64a9 9 0 1 1-12.73 0" stroke-linecap="round" />
+                  </svg>
+                  <span class="vpn-power-label" id="vpn-power-label">Подключиться</span>
+                </button>
+
+                <div class="vpn-telemetry">
+                  <div class="vpn-telemetry-cell">
+                    <span class="vpn-t-label">ПИНГ</span>
+                    <span class="vpn-t-value" id="vpn-ping">24 мс</span>
+                  </div>
+                  <div class="vpn-telemetry-cell">
+                    <span class="vpn-t-label">ПРОТОКОЛ</span>
+                    <span class="vpn-t-value" id="vpn-proto-readout">WireGuard</span>
+                  </div>
+                  <div class="vpn-telemetry-cell">
+                    <span class="vpn-t-label" id="vpn-session-label">ЛОКАЦИЯ</span>
+                    <span class="vpn-t-value" id="vpn-session-value">Нидерланды</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vpn-locations" role="group" aria-label="Выбор сервера">
+                <button
+                  type="button"
+                  class="vpn-loc-btn is-active"
+                  data-loc="Нидерланды"
+                  data-code="AMS"
+                  data-ping="24"
+                >
+                  <span class="vpn-loc-name">Нидерланды · AMS</span>
+                  <span class="vpn-loc-ping">24 мс</span>
+                </button>
+                <button
+                  type="button"
+                  class="vpn-loc-btn"
+                  data-loc="Финляндия"
+                  data-code="HEL"
+                  data-ping="19"
+                >
+                  <span class="vpn-loc-name">Финляндия · HEL</span>
+                  <span class="vpn-loc-ping">19 мс</span>
+                </button>
+                <button
+                  type="button"
+                  class="vpn-loc-btn"
+                  data-loc="Германия"
+                  data-code="FRA"
+                  data-ping="31"
+                >
+                  <span class="vpn-loc-name">Германия · FRA</span>
+                  <span class="vpn-loc-ping">31 мс</span>
+                </button>
+                <button
+                  type="button"
+                  class="vpn-loc-btn"
+                  data-loc="США"
+                  data-code="NYC"
+                  data-ping="96"
+                >
+                  <span class="vpn-loc-name">США · NYC</span>
+                  <span class="vpn-loc-ping">96 мс</span>
+                </button>
+              </div>
+
+              <div class="vpn-billing">
+                <div class="vpn-billing-info">
+                  <span class="vpn-price" id="vpn-price">290 ₽ / мес</span>
+                  <span class="vpn-pay-methods" id="vpn-pay-methods">СБП · Карты РФ · Автовыдача ключа</span>
+                </div>
+                <div class="vpn-currency-toggle" role="group" aria-label="Валюта оплаты">
+                  <button type="button" class="vpn-curr-btn is-active" data-currency="RUB">₽</button>
+                  <button type="button" class="vpn-curr-btn" data-currency="USD">$</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-body">
+              <h3 class="case-title">VPN-сервис под ключ</h3>
+              <p class="case-desc">
+                Готовый коммерческий VPN-продукт: настройка VPS на WireGuard / VLESS, биллинг
+                в рублях и валюте (₽ / $), мгновенная выдача ключей через Telegram-бота и Mini App.
+              </p>
+              <button type="button" class="case-link-btn" data-open-case="vpn">
+                Подробнее о системе ↗
+              </button>
+            </div>
+          </article>
+
+          <!-- INVITE CARD: Ваш проект -->
+          <article
+            class="case-card case-card--invite tilt-card"
+            data-open-brief
+            data-reveal
+            tabindex="0"
+            role="button"
+            aria-label="Обсудить ваш проект"
+          >
+            <div class="tilt-glare" aria-hidden="true"></div>
+            <div class="invite-layout">
+              <div class="invite-copy">
+                <div class="invite-plus" aria-hidden="true">+</div>
+                <h3 class="case-title invite-title">Ваш проект</h3>
+                <p class="case-desc invite-desc">
+                  Покажу рабочий первый экран под вашу задачу за 2 дня — без предоплаты и долгих созвонов.
+                </p>
+                <span class="invite-cta">Обсудить идею ↗</span>
+              </div>
+              <div class="invite-visual" aria-hidden="true">
+                <div class="invite-phone">
+                  <div class="invite-phone-notch"></div>
+                  <div class="invite-phone-screen">
+                    <div class="invite-q-box">?</div>
+                    <span class="invite-q-label">Здесь может<br />быть ваш проект</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         ACT 2: ЧТО МОГУ СОБРАТЬ + ОТ ИДЕИ ДО ЗАПУСКА (Obsidian Dark World)
+         =================================================================== -->
+    <div class="world-act" data-act="2" data-theme="dark">
+      <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-head section-head--dark" data-reveal>
+          <div class="section-head-left">
+            <h2 class="section-title section-title--white">ЧТО МОГУ СОБРАТЬ</h2>
+          </div>
+          <p class="section-meta section-meta--dark">
+            Полный цикл разработки: от интерфейса и 3D до бэкенда, ботов и оплаты
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" data-reveal>
+            <div class="service-top">
+              <span class="service-num">01</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
+                  <path d="M3 7l9 5 9-5M12 22V12" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="service-title">Сайты и каталоги с 3D и моушном</h3>
+            <p class="service-desc">
+              Адаптив, WebGL, заявки в Telegram, без абонплаты за Тильду
+            </p>
+            <button
+              type="button"
+              class="service-btn"
+              data-open-brief
+              data-brief-topic="Сайты и каталоги с 3D и моушном"
+            >
+              <span>Обсудить</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-top">
+              <span class="service-num">02</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 5L2 12.5l7 2.5L19 7l-7 10 6 3 3-15z" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="service-title">Telegram-боты</h3>
+            <p class="service-desc">
+              Приём заявок, рассылки, оплата, удобная админка
+            </p>
+            <button
+              type="button"
+              class="service-btn"
+              data-open-brief
+              data-brief-topic="Telegram-бот"
+            >
+              <span>Обсудить</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-top">
+              <span class="service-num">03</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                  <path d="M10 18h4M9 7h6M9 11h6" stroke-linecap="round" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="service-title">Telegram Mini Apps</h3>
+            <p class="service-desc">
+              Магазины, бронирование, мини-игры и сервисы прямо внутри Telegram
+            </p>
+            <button
+              type="button"
+              class="service-btn"
+              data-open-brief
+              data-brief-topic="Telegram Mini App"
+            >
+              <span>Обсудить</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+
+          <article class="service-card" data-reveal>
+            <div class="service-top">
+              <span class="service-num">04</span>
+              <span class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="service-title">VPN-сервисы и кастомные интеграции</h3>
+            <p class="service-desc">
+              WireGuard/VLESS, автоматическая выдача ключей, приём оплат, настройка VPS
+            </p>
+            <button
+              type="button"
+              class="service-btn"
+              data-open-brief
+              data-brief-topic="VPN-сервис или интеграция"
+            >
+              <span>Обсудить</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 4: ОТ ИДЕИ ДО ЗАПУСКА (Interactive 4-Step Pipeline + Slider)
+         =================================================================== -->
+    <section id="process" class="process-section">
+      <div class="container">
+        <div class="section-head section-head--dark" data-reveal>
+          <div class="section-head-left">
+            <h2 class="section-title section-title--white">ОТ ИДЕИ ДО ЗАПУСКА</h2>
+          </div>
+          <p class="section-meta section-meta--dark">
+            Переключайте шаги или двигайте ползунок — справа живой экран этапа
+          </p>
+        </div>
+
+        <div class="process-layout" data-reveal>
+          <div class="process-controls">
+            <div class="process-slider-wrap">
+              <div class="process-slider-header">
+                <span class="process-slider-label">ЭТАП ПРОЕКТА</span>
+                <span class="process-slider-counter" id="process-counter">01 / 04</span>
+              </div>
+              <input
+                type="range"
+                id="process-range"
+                class="process-range"
+                min="0"
+                max="3"
+                step="1"
+                value="0"
+                aria-label="Выбор этапа разработки"
+              />
+              <div class="process-progress-track">
+                <div class="process-progress-fill" id="process-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="process-tabs" role="tablist" aria-label="Этапы разработки">
+              <button
+                type="button"
+                class="process-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-step="0"
+              >
+                <span class="process-tab-num">01</span>
+                <span class="process-tab-body">
+                  <strong>Разбор задачи (15 мин)</strong>
+                  <span>Фиксируем цель, аудиторию, интеграции и точные сроки без воды</span>
+                </span>
+                <span class="process-tab-bar" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="process-tab"
+                role="tab"
+                aria-selected="false"
+                data-step="1"
+              >
+                <span class="process-tab-num">02</span>
+                <span class="process-tab-body">
+                  <strong>Прототип за 2 дня</strong>
+                  <span>Собираю кликабельный первый экран и структуру под вашу нишу</span>
+                </span>
+                <span class="process-tab-bar" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="process-tab"
+                role="tab"
+                aria-selected="false"
+                data-step="2"
+              >
+                <span class="process-tab-num">03</span>
+                <span class="process-tab-body">
+                  <strong>Чистый код и интеграции</strong>
+                  <span>Заявки сразу в Telegram и WhatsApp, боты и онлайн-оплата под задачу</span>
+                </span>
+                <span class="process-tab-bar" aria-hidden="true"></span>
+              </button>
+
+              <button
+                type="button"
+                class="process-tab"
+                role="tab"
+                aria-selected="false"
+                data-step="3"
+              >
+                <span class="process-tab-num">04</span>
+                <span class="process-tab-body">
+                  <strong>Запуск под ключ на вашем домене</strong>
+                  <span>Готовый рабочий сайт — остаётся только продлевать домен и хостинг раз в год</span>
+                </span>
+                <span class="process-tab-bar" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="process-stage-shell">
+            <div class="stage-chrome">
+              <div class="stage-dots"><span></span><span></span><span></span></div>
+              <span class="stage-title" id="stage-window-title">Разбор задачи</span>
+              <span class="stage-chrome-spacer" aria-hidden="true"></span>
+            </div>
+            <div class="process-stage" id="process-stage" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         ACT 3: ФИНАЛ / CTA (Darkened Carmine Red + Living WebGL + Footer)
+         =================================================================== -->
+    <div class="world-act" data-act="3" data-theme="red">
+      <section id="contact" class="cta-section">
+        <div id="cta-webgl" class="cta-webgl" aria-hidden="true"></div>
+        <div class="cta-vignette" aria-hidden="true"></div>
+
+      <div class="container cta-container">
+        <div class="cta-content" data-reveal>
+          <h2 class="cta-title">
+            ЕСТЬ ИДЕЯ ДЛЯ САЙТА ИЛИ СЕРВИСА? НАПИШИТЕ.
+          </h2>
+          <p class="cta-subtitle">
+            Покажу рабочий прототип под вашу задачу за 2 дня — без навязчивых созвонов.
+          </p>
+
+          <div class="cta-actions">
+            <button type="button" class="btn btn-white" data-open-brief>
+              <span>Обсудить проект</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </button>
+            <a
+              href="https://t.me/ТВОЙ_НИК"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-black"
+            >
+              <span>Написать в Telegram</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="site-footer" id="site-footer">
+          <div class="footer-brand" aria-label="Логотип Egor">
+            <svg
+              class="signature-svg signature-svg--footer"
+              viewBox="0 0 160 56"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                class="sig-stroke sig-stroke--1"
+                pathLength="1"
+                d="M 38 12 C 26 9, 13 14, 15 22 C 16 27, 25 27, 30 25 C 21 27, 10 34, 11 41 C 12 48, 28 46, 40 37"
+              />
+              <path
+                class="sig-stroke sig-stroke--2"
+                pathLength="1"
+                d="M 56 29 C 49 26, 41 31, 42 37 C 43 42, 51 41, 56 34 L 54 49 C 52 54, 42 54, 40 49 C 39 45, 50 41, 62 36 C 66 30, 75 28, 77 34 C 79 39, 69 42, 65 36 C 63 32, 70 29, 79 34 L 87 25 L 86 39 C 86 33, 91 25, 100 26 C 106 27, 115 29, 129 27"
+              />
+              <path
+                class="sig-stroke sig-stroke--3"
+                pathLength="1"
+                d="M 14 49 Q 66 43 134 45"
+              />
+            </svg>
+          </div>
+          <p class="footer-copy">© 2026 Egor · Web, 3D, Bots &amp; Mini Apps</p>
+        </footer>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================
+       MODAL 1: CASE STUDY DETAIL
+       =================================================================== -->
+  <div class="modal-backdrop" id="case-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+    <div class="modal-dialog modal-dialog--case" data-lenis-prevent>
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть разбор кейса">✕</button>
+      <div class="case-modal-content" id="case-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 2: QUICK PROJECT BRIEF + LIVE TELEGRAM DRAFT GENERATOR
+       =================================================================== -->
+  <div class="modal-backdrop" id="brief-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title">
+    <div class="modal-dialog modal-dialog--brief" data-lenis-prevent>
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно брифа">✕</button>
+
+      <div class="brief-head">
+        <span class="brief-kicker">БЫСТРЫЙ БРИФ · БЕЗ ЛИШНИХ СОЗВОНОВ</span>
+        <h3 class="brief-title" id="brief-modal-title">Обсудить проект</h3>
+        <p class="brief-sub">
+          Выберите направление и кратко опишите задачу — черновик для Telegram соберётся автоматически.
+        </p>
+      </div>
+
+      <form class="brief-form" id="brief-form" onsubmit="return false;">
+        <div class="brief-field">
+          <span class="brief-label">Что нужно разработать</span>
+          <div class="brief-pills" id="brief-topic-pills">
+            <button type="button" class="brief-pill is-active" data-topic="Сайты и каталоги с 3D и моушном">
+              Сайт / каталог с 3D
+            </button>
+            <button type="button" class="brief-pill" data-topic="Telegram-бот">
+              Telegram-бот
+            </button>
+            <button type="button" class="brief-pill" data-topic="Telegram Mini App">
+              Telegram Mini App
+            </button>
+            <button type="button" class="brief-pill" data-topic="VPN-сервис или интеграция">
+              VPN-сервис / интеграция
+            </button>
+          </div>
+        </div>
+
+        <div class="brief-field">
+          <span class="brief-label">Ориентир по бюджету</span>
+          <div class="brief-pills" id="brief-budget-pills">
+            <button type="button" class="brief-pill is-active" data-budget="от 25 000 ₽">от 25 000 ₽</button>
+            <button type="button" class="brief-pill" data-budget="50 000 — 100 000 ₽">50–100 тыс ₽</button>
+            <button type="button" class="brief-pill" data-budget="100 000+ ₽">100 000+ ₽</button>
+            <button type="button" class="brief-pill" data-budget="нужна оценка">Нужна оценка</button>
+          </div>
+        </div>
+
+        <div class="brief-row">
+          <label class="brief-field">
+            <span class="brief-label">Как к вам обращаться</span>
+            <input type="text" id="brief-name" class="brief-input" placeholder="Например, Дмитрий" />
+          </label>
+          <label class="brief-field">
+            <span class="brief-label">Ниша или ссылка</span>
+            <input type="text" id="brief-niche" class="brief-input" placeholder="Кофейня / стройка / сервис" />
+          </label>
+        </div>
+
+        <label class="brief-field">
+          <span class="brief-label">Кратко о задаче</span>
+          <textarea
+            id="brief-details"
+            class="brief-textarea"
+            rows="2"
+            placeholder="Нужен каталог с заявками в Telegram, оплатой или личным кабинетом..."
+          ></textarea>
+        </label>
+
+        <div class="brief-draft-box">
+          <div class="brief-draft-top">
+            <span class="brief-label">Готовый черновик сообщения</span>
+            <button type="button" class="brief-copy-btn" id="brief-copy-btn">Скопировать</button>
+          </div>
+          <pre class="brief-draft-text" id="brief-draft-preview"></pre>
+        </div>
+
+        <div class="brief-actions">
+          <a
+            href="https://t.me/ТВОЙ_НИК"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-full"
+            id="brief-tg-link"
+          >
+            <span>Отправить в Telegram</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Local Vendor Libraries (No external runtime CDNs) -->
+  <script src="./vendor/lenis/lenis.min.js"></script>
+  <script src="./vendor/gsap/gsap.min.js"></script>
+  <script src="./vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="./vendor/gsap/ScrollToPlugin.min.js"></script>
+  <script src="./vendor/gsap/CustomEase.min.js"></script>
+  <script src="./vendor/studio-stack.js"></script>
+  <script src="./app.js"></script>
+  <script type="module" src="./webgl-scenes.js"></script>
+</body>
+</html>

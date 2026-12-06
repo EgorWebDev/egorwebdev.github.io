@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botanica coffee — Кофе навынос в центре Челябинска · ул. Энгельса, 63</title>
+  <meta name="description" content="Botanica coffee («Ботаника кофе») — кофейня навынос с уютным залом в цоколе на ул. Энгельса, 63 (Челябинск). Авторские рафы, три вида матчи, эспрессо на Nuova Simonelli, круассаны и десерты. Рейтинг 4,7 · Хорошее место 2026." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://yandex.ru https://*.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self';"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Воздушная верхняя навигация поверх полноэкранного Hero -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Botanica coffee — Наверх">
+        <span class="brand-avatar">
+          <img src="./img/real/logo.jpg" alt="Логотип Botanica coffee" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Botanica coffee</span>
+          <span class="brand-meta">Энгельса, 63 · Цоколь</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#space" class="nav-link">Пространство</a>
+        <a href="#catalog" class="nav-link">Меню и цены</a>
+        <a href="#order-studio" class="nav-link">Заказ и подбор</a>
+        <a href="#bakery-showcase" class="nav-link">Десерты</a>
+        <a href="#location" class="nav-link">Вход и карта</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="yandex-badge-wrap" title="Актуальный рейтинг на Яндекс Картах">
+          <iframe
+            src="https://yandex.ru/sprav/widget/rating-badge/232654942727?type=rating"
+            width="150"
+            height="50"
+            frameborder="0"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            title="Рейтинг Botanica coffee на Яндекс Картах"
+          ></iframe>
+        </div>
+        <a href="tel:+79000931539" class="header-phone">+7 (900) 093-15-39</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ПОЛОТНО 1 · POSTER HERO (100vh, полноэкранное реальное фото + гигантская типографика) -->
+    <section class="poster-hero" id="top" aria-labelledby="hero-display">
+      <div class="hero-media" data-parallax="0.18">
+        <img
+          src="./img/real/latte_cup.jpg"
+          alt="Фирменный стаканчик Botanica coffee с латте-артом на фоне мятной стены"
+          class="hero-bg-img"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <!-- Тонкий интерактивный слой кофейных зёрен с инерцией lerp 0.08 -->
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-stage">
+        <div class="hero-top-meta">
+          <span class="mono-pill">ЧЕЛЯБИНСК · ОСТАНОВКА АГРОУНИВЕРСИТЕТ · 23 М</span>
+          <span class="mono-pill">7-Й НАПИТОК В ПОДАРОК · PET-FRIENDLY</span>
+        </div>
+
+        <div class="hero-bottom-layout">
+          <div class="hero-wordmark-wrap">
+            <p class="hero-subtitle-line">
+              Кофе <em>навынос и в тёплом цоколе</em> в центре города
+            </p>
+            <h1 id="hero-display" class="hero-display">BOTANICA</h1>
+          </div>
+
+          <!-- Наслоенная журнальная карточка поверх постера (как в референсах biginjapan / nikaestate) -->
+          <aside class="hero-float-card" aria-label="Ключевая информация о кофейне">
+            <div class="float-card-head">
+              <span class="live-dot-row">
+                <span class="status-dot"></span>
+                <span id="hero-open-status">Пн–Пт 08:30–20:00</span>
+              </span>
+              <span class="mono-micro">Сб–Вс 10:00–20:00</span>
+            </div>
+
+            <p class="float-card-lead">
+              Авторские рафы с настоящей лавандой и малиной, три вида матчи, пуровер, овсяная каша с чиа и сэндвичи на круассане.
+            </p>
+
+            <div class="float-card-actions">
+              <a href="#catalog" class="btn-editorial btn-dark">
+                <span>Смотреть меню</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#location" class="btn-editorial btn-ghost">Как найти вход</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЕГУЩАЯ ГРАФИЧЕСКАЯ ЛЕНТА-ПЕРЕХОД -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BOTANICA COFFEE · ЭНГЕЛЬСА, 63</span>
+        <span>★ 4,7 · ХОРОШЕЕ МЕСТО 2026</span>
+        <span>NUOVA SIMONELLI APPIA LIFE</span>
+        <span>7-Й НАПИТОК В ПОДАРОК</span>
+        <span>МОЖНО С КОШКАМИ И СОБАКАМИ</span>
+        <span>ЛАВАНДОВЫЙ И МАЛИНОВЫЙ РАФ</span>
+        <span>BOTANICA COFFEE · ЭНГЕЛЬСА, 63</span>
+        <span>★ 4,7 · ХОРОШЕЕ МЕСТО 2026</span>
+        <span>NUOVA SIMONELLI APPIA LIFE</span>
+        <span>7-Й НАПИТОК В ПОДАРОК</span>
+        <span>МОЖНО С КОШКАМИ И СОБАКАМИ</span>
+        <span>ЛАВАНДОВЫЙ И МАЛИНОВЫЙ РАФ</span>
+      </div>
+    </div>
+
+    <!-- ПОЛОТНО 2 · ГЛУБОКИЙ БОТАНИЧЕСКИЙ ЗЕЛЁНЫЙ (#15281E, журнальный разворот с параллаксом) -->
+    <section class="band-forest reveal" id="space" aria-labelledby="space-manifesto">
+      <div class="container">
+        <div class="forest-header">
+          <h2 id="space-manifesto" class="forest-manifesto">
+            Это история не только про кофе с&nbsp;собой, но и про <em>тихий зелёный цоколь</em> у&nbsp;Агроуниверситета
+          </h2>
+        </div>
+
+        <div class="editorial-collage">
+          <figure class="collage-item collage-tall" data-parallax="-0.08">
+            <img
+              src="./img/real/interior_neon.jpg"
+              alt="Интерьер Botanica coffee: неоновая вывеска «самое время для кофе», изумрудные кружки и велюровый диван"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Мятная рельефная стена, живой мох и изумрудные кружки для гостей в зале</span>
+            </figcaption>
+          </figure>
+
+          <div class="collage-right-col">
+            <div class="forest-story-block">
+              <p>
+                Всего в 23 метрах от остановки «Агроуниверситет» вниз по лестнице открывается камерный зал: здесь готовят на итальянской <strong>Nuova Simonelli Appia Life</strong>, держат безлактозное молоко и дрип-кофе с собой.
+              </p>
+              <ul class="forest-facts-list">
+                <li><strong>7-й напиток в подарок</strong> — программа лояльности для постоянных гостей</li>
+                <li><strong>Можно с питомцами</strong> — с радостью встречаем кошек и собак</li>
+                <li><strong>Удобства в зале</strong> — быстрый Wi-Fi, розетки для зарядки, оплата картой и QR</li>
+                <li><strong>Своя витрина</strong> — овсянка с чиа, круассаны с рыбой и индейкой, брауни и вупи-пай</li>
+              </ul>
+            </div>
+
+            <div class="collage-duo" id="space-duo">
+              <figure class="collage-item" data-parallax="0.06">
+                <img
+                  src="./img/real/interior_sofa.jpg"
+                  alt="Велюровый зелёный диван, фикус и настенный декор со мхом в Botanica coffee"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <span>Диван со мхом и тёплым светом</span>
+                </figcaption>
+              </figure>
+
+              <figure class="collage-item" data-parallax="-0.05">
+                <img
+                  src="./img/real/hero_bar.jpg"
+                  alt="Барная стойка Botanica coffee с логотипом, витриной десертов и сиропами DaVinci"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <span>Барная стойка, сиропы DaVinci и витрина</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="mobile-carousel-dots" data-carousel-for="space-duo" aria-hidden="true">
+              <span class="carousel-dot is-active"></span>
+              <span class="carousel-dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПОЛОТНО 3 · РЕАЛЬНОЕ МЕНЮ С ЖИВЫМИ ФОТОГРАФИЯМИ (#F4F1EA) -->
+    <section class="band-cream reveal" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="catalog-top-row">
+          <div>
+            <h2 id="catalog-title" class="mega-section-title">МЕНЮ</h2>
+          </div>
+          <p class="catalog-lead">
+            Классика на Nuova Simonelli, авторские рафы, три вида матчи, круассаны и десерты.
+          </p>
+        </div>
+
+        <div class="catalog-controls-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Категории меню">
+            <button type="button" class="filter-tab is-active" data-filter="classic" role="tab" aria-selected="true">Классика и фильтр · 8</button>
+            <button type="button" class="filter-tab" data-filter="raf_matcha" role="tab" aria-selected="false">Рафы и матча · 12</button>
+            <button type="button" class="filter-tab" data-filter="hot" role="tab" aria-selected="false">Горячие · 8</button>
+            <button type="button" class="filter-tab" data-filter="cold" role="tab" aria-selected="false">Холодные и милкшейки · 12</button>
+            <button type="button" class="filter-tab" data-filter="breakfast" role="tab" aria-selected="false">Круассаны и каша · 4</button>
+            <button type="button" class="filter-tab" data-filter="desserts" role="tab" aria-selected="false">Десерты и моти · 8</button>
+            <button type="button" class="filter-tab" data-filter="tea_water" role="tab" aria-selected="false">Чай и вода · 4</button>
+          </div>
+        </div>
+
+        <div class="editorial-menu-grid" id="product-grid"></div>
+
+        <div class="catalog-more-wrap" id="catalog-more-wrap" hidden>
+          <button type="button" class="btn-editorial btn-outline-dark catalog-more-btn" id="catalog-more-btn">
+            Показать все позиции ↓
+          </button>
+        </div>
+
+        <p class="price-disclaimer">
+          Сезонное наличие напитков и десертов на витрине уточняйте у бариста или по телефону <code>+7 (900) 093-15-39</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ПОЛОТНО 4 · ПРЕДЗАКАЗ «ЗАБЕРУ ПО ПУТИ», ПОДБОР ВКУСА И КАРТА ЛОЯЛЬНОСТИ (#0E1210) -->
+    <section class="band-obsidian reveal" id="order-studio" aria-labelledby="studio-title">
+      <div class="container">
+        <div class="studio-header">
+          <div class="obsidian-head">
+            <h2 id="studio-title" class="obsidian-title">
+              Заберу по пути <em>с Энгельса, 63</em>
+            </h2>
+          </div>
+
+          <div class="studio-tabs" role="tablist" aria-label="Режим подбора или сборки заказа">
+            <button type="button" class="studio-tab is-active" data-studio-tab="builder" role="tab" aria-selected="true">
+              Собрать заказ
+            </button>
+            <button type="button" class="studio-tab" data-studio-tab="sommelier" role="tab" aria-selected="false">
+              Подобрать по вкусу
+            </button>
+          </div>
+        </div>
+
+        <!-- РЕЖИМ 1: КОНСТРУКТОР ПРЕДЗАКАЗА -->
+        <div class="studio-panel" id="studio-builder">
+          <div class="builder-grid">
+            <div class="builder-visual">
+              <img
+                id="builder-photo"
+                src="./img/real/latte_cup.jpg"
+                alt="Выбранный напиток в кофейне Botanica coffee"
+                loading="lazy"
+              />
+              <div class="builder-visual-scrim" aria-hidden="true"></div>
+              <div class="builder-visual-caption">
+                <strong class="builder-visual-title" id="builder-visual-title">Капучино · 300 мл</strong>
+                <span class="builder-visual-meta" id="builder-visual-meta">Классическое молоко · Без десерта</span>
+              </div>
+            </div>
+
+            <div class="builder-form">
+              <div class="builder-group">
+                <span class="builder-label">Выберите напиток</span>
+                <div class="builder-subtabs" id="builder-drink-cats" role="tablist" aria-label="Категории напитков"></div>
+                <div class="choice-pills" id="builder-drinks"></div>
+              </div>
+
+              <div class="builder-dual-groups" id="builder-drink-options">
+                <div class="builder-group" id="builder-volume-group">
+                  <span class="builder-label">Объём</span>
+                  <div class="choice-pills" id="builder-volumes"></div>
+                </div>
+                <div class="builder-group" id="builder-milk-group">
+                  <span class="builder-label">Молоко</span>
+                  <div class="choice-pills" id="builder-milks"></div>
+                </div>
+              </div>
+
+              <div class="builder-group">
+                <span class="builder-label">Добавить с витрины</span>
+                <div class="builder-subtabs" id="builder-extra-cats" role="tablist" aria-label="Категории витрины"></div>
+                <div class="choice-pills" id="builder-extras"></div>
+              </div>
+
+              <div class="builder-group">
+                <span class="builder-label">Когда заберёте</span>
+                <div class="choice-pills" id="builder-times"></div>
+              </div>
+
+              <div class="builder-checkout">
+                <div class="builder-selected-chips" id="builder-selected-chips" aria-label="Выбранные позиции" hidden></div>
+
+                <div class="builder-total-row">
+                  <div>
+                    <p class="builder-summary-text" id="builder-summary">Капучино 300 мл (классическое молоко) · через 10 мин</p>
+                  </div>
+                  <strong class="builder-total-price" id="builder-total">300 ₽</strong>
+                </div>
+
+                <div class="builder-actions">
+                  <button type="button" class="btn-editorial btn-cream" id="builder-copy">
+                    Скопировать заказ для ВК / бариста
+                  </button>
+                  <a
+                    href="https://vk.ru/botanicacoffee"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-editorial btn-outline-light"
+                  >
+                    Написать в ВК ↗
+                  </a>
+                  <a href="tel:+79000931539" class="btn-editorial btn-outline-light">
+                    Позвонить
+                  </a>
+                  <button type="button" class="btn-editorial btn-outline-light builder-clear-btn" id="builder-clear" hidden>
+                    Сбросить
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- РЕЖИМ 2: ПОДБОР ПО ВКУСУ (СОМЕЛЬЕ ПО 55 ПОЗИЦИЯМ) -->
+        <div class="studio-panel" id="studio-sommelier" hidden>
+          <div class="sommelier-controls">
+            <div class="sommelier-filter-group">
+              <span class="builder-label">Температура</span>
+              <div class="choice-pills">
+                <button type="button" class="choice-pill is-active" data-somm-temp="hot">Горячий</button>
+                <button type="button" class="choice-pill" data-somm-temp="cold">Холодный</button>
+              </div>
+            </div>
+
+            <div class="sommelier-filter-group">
+              <span class="builder-label">Кофеин</span>
+              <div class="choice-pills">
+                <button type="button" class="choice-pill is-active" data-somm-caffeine="coffee">С кофе</button>
+                <button type="button" class="choice-pill" data-somm-caffeine="decaf">Без кофеина</button>
+              </div>
+            </div>
+
+            <div class="sommelier-filter-group">
+              <span class="builder-label">Характер вкуса</span>
+              <div class="choice-pills">
+                <button type="button" class="choice-pill" data-somm-mood="classic">Классика</button>
+                <button type="button" class="choice-pill is-active" data-somm-mood="floral">Ягодно-цветочный</button>
+                <button type="button" class="choice-pill" data-somm-mood="spiced">Пряный и десертный</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sommelier-grid" id="sommelier-results" aria-live="polite"></div>
+        </div>
+
+        <!-- НИЖНЯЯ ПОЛОСА: ЖИВОЕ ФОТО NUOVA SIMONELLI + ИНТЕРАКТИВНАЯ КАРТА ЛОЯЛЬНОСТИ «7-Й НАПИТОК» -->
+        <div class="loyalty-strip">
+          <figure class="loyalty-machine-box">
+            <img
+              src="./img/real/machine_real.jpg"
+              alt="Реальная кофемашина Nuova Simonelli Appia Life в кофейне Botanica coffee"
+              loading="lazy"
+            />
+            <figcaption>
+              <p>Готовим на итальянской <strong>Nuova Simonelli Appia Life</strong>. Всегда в наличии <strong>безлактозное молоко</strong>, сиропы DaVinci и упаковка <strong>дрип-кофе</strong> с собой.</p>
+            </figcaption>
+          </figure>
+
+          <div class="loyalty-card-box">
+            <div>
+              <h3 class="loyalty-title">Каждый 7-й напиток — в подарок</h3>
+              <p class="loyalty-status-text">
+                Заказывайте классический кофе, авторские рафы или матчу на Энгельса, 63 и отмечайте визиты у бариста — каждый седьмой напиток готовим бесплатно.
+              </p>
+            </div>
+
+            <div class="loyalty-perks-row">
+              <span class="loyalty-perk-pill">Безлактозное молоко</span>
+              <span class="loyalty-perk-pill">Дрип-кофе с собой</span>
+              <span class="loyalty-perk-pill">Можно с питомцами</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПОЛОТНО 5 · ВЕЕРНАЯ ПОДВИЖНАЯ ВИТРИНА ДЕСЕРТОВ И ЗАВТРАКОВ (#F4F1EA, стиль subexpress.pro) -->
+    <section class="band-cream bakery-section reveal" id="bakery-showcase" aria-labelledby="bakery-title">
+      <div class="container">
+        <div class="bakery-header-row">
+          <div>
+            <h2 id="bakery-title" class="section-title-editorial">
+              Сытные круассаны, каша с чиа <em>и&nbsp;десерты на&nbsp;витрине</em>
+            </h2>
+          </div>
+          <div class="bakery-nav-btns">
+            <button type="button" class="bakery-btn" id="bakery-prev" aria-label="Прокрутить витрину назад">←</button>
+            <button type="button" class="bakery-btn bakery-btn-toggle" id="bakery-toggle" aria-pressed="false">Пауза</button>
+            <button type="button" class="bakery-btn" id="bakery-next" aria-label="Прокрутить витрину вперёд">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bakery-track-viewport" id="bakery-viewport" aria-label="Подвижная веерная витрина еды и десертов">
+        <div class="bakery-track" id="bakery-track"></div>
+      </div>
+    </section>
+
+    <!-- ПОЛОТНО 6 · ВХОД, КОНТАКТЫ И РЕАЛЬНАЯ КАРТА OPENSTREETMAP -->
+    <section class="band-forest band-location reveal" id="location" aria-labelledby="location-title">
+      <div class="container">
+        <div class="location-header">
+          <div>
+            <h2 id="location-title" class="forest-manifesto">
+              Челябинск, <em>улица Энгельса, 63</em>
+            </h2>
+          </div>
+          <p class="location-note">
+            Ищите светящуюся вывеску <strong>BOTANICA COFFEE</strong> над входом в цокольный этаж — сразу рядом с остановкой «Агроуниверситет».
+          </p>
+        </div>
+
+        <div class="location-mosaic">
+          <div class="location-left-col">
+            <div class="entrance-photos-pair" id="entrance-carousel">
+              <figure class="entrance-photo-card">
+                <img src="./img/real/entrance_day.jpg" alt="Вход в кофейню Botanica coffee днём на ул. Энгельса, 63" loading="lazy" />
+                <figcaption>Дневной ориентир · лестница в цоколь</figcaption>
+              </figure>
+              <figure class="entrance-photo-card">
+                <img src="./img/real/entrance_night.jpg" alt="Световая вывеска Botanica coffee вечером" loading="lazy" />
+                <figcaption>Световая вывеска работает до 20:00</figcaption>
+              </figure>
+            </div>
+            <div class="mobile-carousel-dots" data-carousel-for="entrance-carousel" aria-hidden="true">
+              <span class="carousel-dot is-active"></span>
+              <span class="carousel-dot"></span>
+            </div>
+
+            <div class="location-contacts-panel">
+              <dl class="loc-dl">
+                <div>
+                  <dt>Адрес и этаж</dt>
+                  <dd><strong>г. Челябинск, ул. Энгельса, 63 · Цокольный этаж</strong></dd>
+                </div>
+                <div>
+                  <dt>Часы работы</dt>
+                  <dd><strong>Пн–Пт 08:30–20:00</strong> · Сб–Вс 10:00–20:00</dd>
+                </div>
+                <div>
+                  <dt>Телефон</dt>
+                  <dd><a href="tel:+79000931539">+7 (900) 093-15-39</a></dd>
+                </div>
+                <div>
+                  <dt>Сообщество ВК и Яндекс Карты</dt>
+                  <dd class="loc-links-inline">
+                    <a href="https://vk.ru/botanicacoffee" target="_blank" rel="noopener noreferrer">vk.ru/botanicacoffee ↗</a>
+                    <a href="https://yandex.ru/maps/org/botanika_kofe/232654942727/?indoorLevel=1&ll=61.381667%2C55.160803&z=17" target="_blank" rel="noopener noreferrer">Яндекс Карты (4,7 ★) ↗</a>
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="loc-cta-row">
+                <a
+                  href="https://yandex.ru/maps/org/botanika_kofe/232654942727/?indoorLevel=1&ll=61.381667%2C55.160803&z=17"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-editorial btn-cream"
+                >
+                  Открыть в Яндекс Картах ↗
+                </a>
+                <a
+                  href="https://2gis.ru/chelyabinsk/search/%D0%AD%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%B0%2063%20Botanica%20coffee"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-editorial btn-outline-light"
+                >
+                  Открыть в 2ГИС ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-map-col">
+            <div class="real-map-wrap">
+              <div class="map-floating-label">
+                <span class="map-floating-dot" aria-hidden="true"></span>
+                <span>Ботаника кофе · ул. Энгельса, 63</span>
+              </div>
+              <iframe
+                src="https://yandex.ru/map-widget/v1/?ll=61.381667%2C55.160803&z=17&pt=61.381667,55.160803,pm2rdl"
+                class="yandex-map-iframe"
+                frameborder="0"
+                allowfullscreen="true"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                title="Botanica coffee на Яндекс Картах — Челябинск, ул. Энгельса, 63"
+              ></iframe>
+            </div>
+            <div class="map-landmarks-bar">
+              <span><strong>23 м</strong> от ост. «Агроуниверситет»</span>
+              <span><strong>Пн–Пт с 08:30</strong> · завтраки и кофе с собой</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Botanica coffee («Ботаника кофе»)</strong>
+        <span>г. Челябинск, ул. Энгельса, 63, цокольный этаж · Хорошее место 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+79000931539">+7 (900) 093-15-39</a>
+        <a href="https://vk.ru/botanicacoffee" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+        <a href="https://yandex.ru/maps/org/botanika_kofe/232654942727/?indoorLevel=1&ll=61.381667%2C55.160803&z=17" target="_blank" rel="noopener noreferrer">Яндекс Карты</a>
+        <a href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-tabbar" id="mobile-tabbar" aria-label="Быстрая навигация по разделам">
+    <a href="#catalog" class="mobile-tab-item is-active" data-tab-target="catalog">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+        <line x1="6" y1="2" x2="6" y2="4" />
+        <line x1="10" y1="2" x2="10" y2="4" />
+        <line x1="14" y1="2" x2="14" y2="4" />
+      </svg>
+      <span>Меню</span>
+    </a>
+    <a href="#order-studio" class="mobile-tab-item" data-tab-target="order-studio">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <path d="M16 10a4 4 0 0 1-8 0" />
+      </svg>
+      <span>Заказ</span>
+      <span class="mobile-tab-badge" id="mobile-order-badge" hidden></span>
+    </a>
+    <a href="#bakery-showcase" class="mobile-tab-item" data-tab-target="bakery-showcase">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+      <span>Витрина</span>
+    </a>
+    <a href="#location" class="mobile-tab-item" data-tab-target="location">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+      <span>Карта</span>
+    </a>
+  </nav>
+
+  <!-- БОКОВАЯ ШТОРКА ИСТОРИИ ПОЗИЦИИ (Product Story Drawer) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="product-drawer"
+    id="product-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <span class="mono-micro" id="drawer-category">КАТЕГОРИЯ</span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Закрыть карточку">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-art" id="drawer-art"></div>
+
+      <div class="drawer-title-row">
+        <div>
+          <h2 class="drawer-title" id="drawer-title">Название</h2>
+          <p class="drawer-descriptors" id="drawer-descriptors"></p>
+        </div>
+        <div class="drawer-price-wrap">
+          <strong class="drawer-price" id="drawer-price"></strong>
+          <span class="drawer-volume" id="drawer-volume"></span>
+        </div>
+      </div>
+
+      <div class="drawer-block">
+        <h3 class="drawer-block-title">О позиции</h3>
+        <p class="drawer-story" id="drawer-story"></p>
+      </div>
+
+      <div class="drawer-specs-grid">
+        <div class="drawer-spec">
+          <span class="mono-micro">Основа</span>
+          <strong id="drawer-origin"></strong>
+        </div>
+        <div class="drawer-spec">
+          <span class="mono-micro">Приготовление</span>
+          <strong id="drawer-extraction"></strong>
+        </div>
+        <div class="drawer-spec">
+          <span class="mono-micro">Варианты объёма</span>
+          <strong id="drawer-yield"></strong>
+        </div>
+        <div class="drawer-spec">
+          <span class="mono-micro">Доступность</span>
+          <strong id="drawer-time"></strong>
+        </div>
+      </div>
+
+      <div class="drawer-block">
+        <h3 class="drawer-block-title">Состав</h3>
+        <ul class="layer-list" id="drawer-layers"></ul>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="drawer-footer-note">
+        ул. Энгельса, 63, цоколь · 7-й напиток в подарок · можно с питомцами
+      </div>
+      <div class="drawer-footer-actions">
+        <button type="button" class="btn-editorial btn-outline-dark drawer-order-btn" id="drawer-order-btn">
+          Добавить в предзаказ →
+        </button>
+        <a href="tel:+79000931539" class="btn-editorial btn-dark drawer-call-btn">Позвонить в бар</a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Отзывы клиентов — Саубаныч (2ГИС, Яндекс Карты, ВКонтакте)</title>
+  <meta name="theme-color" content="#11241b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script defer src="./vendor/lenis/lenis.min.js"></script>
+  <script defer src="./vendor/gsap/gsap.min.js"></script>
+  <script defer src="./vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="./vendor/motion/motion.js"></script>
+  <script defer src="./vendor/studio-stack.js"></script>
+  <script type="module" src="./reviews.js"></script>
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="./index.html">Главная</a>
+          <span>/</span>
+          <strong>Отзывы клиентов</strong>
+        </nav>
+
+        <div data-reveal>
+          <h1 class="sec-title">Отзывы с 2ГИС, Яндекс Карт и ВКонтакте</h1>
+          <p class="sec-lead">
+            Реальные оценки и живые отзывы владельцев готовых бань «Саубаныч» с прямыми ссылками на независимые площадки
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-cream">
+      <div class="container">
+        <div class="platforms-grid" id="platforms-grid"></div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2x2 FAQ АККОРДЕОН (PLANTSSHOPRU T1118) -->
+    <section class="sec-white">
+      <div class="container">
+        <div class="sec-head-center" data-reveal>
+          <h2 class="sec-title">Частые вопросы перед заказом</h2>
+          <p class="sec-lead">Ответы по зимней эксплуатации, выбору древесины и доставке манипулятором</p>
+        </div>
+
+        <div class="faq-grid" id="faq-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-root"></div>
+</body>
+</html>

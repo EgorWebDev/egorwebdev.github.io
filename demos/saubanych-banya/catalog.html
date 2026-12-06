@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог бань и модульных домов «Сильва» — Саубаныч</title>
+  <meta name="theme-color" content="#11241b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script defer src="./vendor/lenis/lenis.min.js"></script>
+  <script defer src="./vendor/gsap/gsap.min.js"></script>
+  <script defer src="./vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="./vendor/motion/motion.js"></script>
+  <script defer src="./vendor/studio-stack.js"></script>
+  <script type="module" src="./catalog.js"></script>
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="./index.html">Главная</a>
+          <span>/</span>
+          <strong>Каталог проектов «Сильва»</strong>
+        </nav>
+
+        <div data-reveal>
+          <h1 class="sec-title">Каталог бань и модульных домов</h1>
+          <p class="sec-lead">
+            Выберите категорию, отсортируйте по стоимости и откройте любую модель для просмотра комплектаций и подробного описания
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-white" style="padding-top: 24px;">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <nav class="text-tabs" id="catalog-tabs" aria-label="Категории проектов">
+            <button type="button" class="text-tab is-active" data-cat="all">Все проекты</button>
+            <button type="button" class="text-tab" data-cat="karkas">Каркасные</button>
+            <button type="button" class="text-tab" data-cat="brus">Из бруса 100×150</button>
+            <button type="button" class="text-tab" data-cat="profil">Профиль С-20</button>
+            <button type="button" class="text-tab" data-cat="modul">Модульные и с террасой</button>
+            <button type="button" class="text-tab" data-cat="houses">Дома</button>
+          </nav>
+
+          <div class="catalog-tools">
+            <input type="search" id="catalog-search" class="tool-input" placeholder="Поиск (брус, кедр, терраса...)" aria-label="Поиск по каталогу" />
+            <select id="catalog-sort" class="tool-select" aria-label="Сортировка">
+              <option value="default">По умолчанию</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cards-grid-3" id="catalog-grid"></div>
+        <p id="catalog-empty" hidden style="text-align: center; padding: 48px 0; color: var(--forest-muted);">
+          По вашему запросу моделей не найдено — сбросьте фильтр или выберите «Все проекты».
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-root"></div>
+</body>
+</html>

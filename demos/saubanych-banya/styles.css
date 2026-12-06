@@ -1,0 +1,1987 @@
+/* ==========================================================================
+   САУБАНЫЧ — Чистая многостраничная дизайн-система
+   Ориентиры: plantsshopru + newsfeedrealestateru (без мыла и лишнего шума)
+   ========================================================================== */
+:root {
+  --bg-white: #ffffff;
+  --bg-cream: #f6f4ee;
+  --bg-forest: #11241b;
+  --bg-dark: #131c17;
+  --forest: #172b21;
+  --forest-deep: #0e1e16;
+  --forest-muted: #526258;
+  --cedar: #c4682b;
+  --cedar-hover: #ab561e;
+  --cedar-soft: #f5ebe2;
+  --border-light: #e5e4dc;
+  --shadow-soft: 0 12px 34px rgba(17, 36, 27, 0.06);
+  --shadow-card: 0 18px 44px rgba(17, 36, 27, 0.09);
+  --radius-xl: 32px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--bg-white);
+  color: var(--forest);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-white);
+  color: var(--forest);
+  line-height: 1.58;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.container {
+  width: min(1320px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   ПЛАВНЫЙ ПЕРЕХОД МЕЖДУ СТРАНИЦАМИ И ЗАДЕРЖКА ПОЯВЛЕНИЯ ПРИ ПРОКРУТКЕ
+   ========================================================================== */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--bg-cream);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-curtain.is-active {
+  opacity: 1;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   ПАРЯЩАЯ БЕЛАЯ ШАПКА (PLANTSSHOPRU T1272)
+   ========================================================================== */
+.site-header-wrap {
+  position: sticky;
+  top: 14px;
+  z-index: 90;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.site-header {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(28, 51, 39, 0.08);
+  border-radius: 40px;
+  padding: 10px 24px;
+  box-shadow: 0 10px 32px rgba(20, 40, 30, 0.08);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-link {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--forest);
+  transition: color 0.25s ease;
+  white-space: nowrap;
+}
+
+.header-link:hover,
+.header-link.is-current {
+  color: var(--cedar);
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: center;
+}
+
+.header-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(28, 51, 39, 0.16);
+}
+
+.header-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.header-brand-text strong {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--forest);
+}
+
+.header-brand-text span {
+  font-size: 11px;
+  color: var(--forest-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.header-phone {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.header-phone:hover {
+  color: var(--cedar);
+}
+
+.btn-header-cta {
+  padding: 9px 18px;
+  border-radius: 24px;
+  border: 1.5px solid var(--cedar);
+  color: var(--cedar);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-header-cta:hover {
+  background: var(--cedar);
+  color: #ffffff;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: var(--bg-cream);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.mobile-menu-btn span {
+  width: 16px;
+  height: 1.8px;
+  background: var(--forest);
+}
+
+.mobile-nav-panel {
+  width: min(1320px, 100%);
+  margin: 8px auto 0;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.mobile-nav-panel a {
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--bg-cream);
+}
+
+.mobile-nav-panel a.is-current {
+  color: var(--cedar);
+}
+
+/* ==========================================================================
+   КНОПКИ И СЕКЦИИ
+   ========================================================================== */
+.btn-cedar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: 0;
+  background: var(--cedar);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-cedar:hover {
+  background: var(--cedar-hover);
+  transform: translateY(-1px);
+}
+
+.btn-forest-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 30px;
+  border: 1.5px solid rgba(28, 51, 39, 0.28);
+  background: transparent;
+  color: var(--forest);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-forest-outline:hover {
+  border-color: var(--forest);
+  background: rgba(28, 51, 39, 0.05);
+}
+
+.sec-white {
+  background: var(--bg-white);
+  padding: 88px 0;
+}
+
+.sec-cream {
+  background: var(--bg-cream);
+  padding: 88px 0;
+}
+
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 44px;
+}
+
+.sec-head-center {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.sec-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.8vw, 54px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--forest);
+}
+
+.sec-lead {
+  margin: 0;
+  font-size: 17px;
+  color: var(--forest-muted);
+}
+
+.sec-link {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cedar);
+  border-bottom: 1.5px solid var(--cedar);
+  padding-bottom: 3px;
+}
+
+.sec-link:hover {
+  color: var(--forest);
+  border-color: var(--forest);
+}
+
+/* ==========================================================================
+   ПЕРВЫЙ ЭКРАН ГЛАВНОЙ — ПОЛНОРАЗМЕРНАЯ РЕКЛАМНАЯ ОБЛОЖКА + ЛУКБУК
+   ========================================================================== */
+.home-hero-sec {
+  padding: 20px 0 40px;
+  background: var(--bg-white);
+}
+
+.hero-cinema {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  min-height: clamp(580px, 80vh, 720px);
+  background: var(--bg-forest);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-cinema-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-cinema:hover .hero-cinema-img {
+  transform: scale(1.025);
+}
+
+.hero-cinema-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    98deg,
+    rgba(13, 29, 21, 0.9) 0%,
+    rgba(13, 29, 21, 0.68) 44%,
+    rgba(13, 29, 21, 0.16) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-cinema-content {
+  position: relative;
+  z-index: 2;
+  padding: 52px 58px 36px;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hero-brand-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.hero-brand-line img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+.hero-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.2vw, 72px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.hero-p {
+  margin: 0;
+  max-width: 540px;
+  font-size: 17px;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.hero-specs-dock {
+  position: relative;
+  z-index: 2;
+  margin: 0 28px 28px;
+  padding: 20px 28px;
+  border-radius: 20px;
+  background: rgba(14, 30, 22, 0.84);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hero-dock-cell {
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero-dock-cell:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.hero-dock-cell strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.hero-dock-cell span {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Лукбук-сетка на главной */
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.16fr);
+  grid-template-rows: 280px 260px;
+  gap: 20px;
+}
+
+.lookbook-item {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-forest);
+  cursor: pointer;
+  margin: 0;
+}
+
+.lookbook-item--tall {
+  grid-row: 1 / 3;
+}
+
+.lookbook-item--wide {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.lookbook-bottom-pair {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lookbook-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lookbook-item:hover img {
+  transform: scale(1.045);
+}
+
+.lookbook-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 22px 18px;
+  background: linear-gradient(180deg, rgba(17, 36, 27, 0) 0%, rgba(17, 36, 27, 0.84) 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   КАРТОЧКИ КАТАЛОГА СО ВСТРОЕННЫМ СЛАЙДЕРОМ (РЕКЛАМНЫЙ ФОРМАТ)
+   ========================================================================== */
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.cat-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.cat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.card-slider {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-cream);
+  overflow: hidden;
+}
+
+.card-size-badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(17, 36, 27, 0.86);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.card-slider-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.cat-card:hover .card-slider-img {
+  transform: scale(1.03);
+}
+
+.cs-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--forest);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.cs-prev {
+  left: 10px;
+}
+
+.cs-next {
+  right: 10px;
+}
+
+.cs-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(17, 36, 27, 0.52);
+}
+
+.cs-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.cs-dot.is-active {
+  background: #ffffff;
+  transform: scale(1.2);
+}
+
+.card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.card-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--forest);
+}
+
+.card-price-stack {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.card-price {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cedar);
+  white-space: nowrap;
+}
+
+.card-old-price {
+  display: block;
+  font-size: 12.5px;
+  color: rgba(23, 43, 33, 0.42);
+  text-decoration: line-through;
+}
+
+.card-specs-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--forest-muted);
+  flex: 1;
+}
+
+.card-specs-summary span {
+  display: block;
+}
+
+.card-specs-summary strong {
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.card-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--bg-forest);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.25s ease;
+}
+
+.card-btn:hover {
+  background: var(--cedar);
+}
+
+/* ==========================================================================
+   4 КАРТОЧКИ С РЕАЛЬНЫМИ ФОТО КОМПОНЕНТОВ (PLANTSSHOPRU 4-COL)
+   ========================================================================== */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.feat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feat-photo {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  background: #e7e9e1;
+}
+
+.feat-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.feat-photo:hover img {
+  transform: scale(1.05);
+}
+
+.feat-card h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.feat-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--forest-muted);
+}
+
+/* Архитектурная таблица размеров и состава (без коробок) */
+.specs-matrix-wrap {
+  margin-top: 56px;
+  padding-top: 44px;
+  border-top: 1px solid var(--border-light);
+}
+
+.specs-matrix-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.specs-matrix-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--forest);
+}
+
+.specs-matrix-head span {
+  font-size: 14.5px;
+  color: var(--forest-muted);
+}
+
+.specs-matrix {
+  border-top: 1px solid var(--forest);
+}
+
+.specs-matrix-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr) minmax(0, 1.6fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background-color 0.25s ease;
+}
+
+.specs-matrix-row:hover {
+  background: var(--bg-cream);
+}
+
+.sm-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.sm-sizes {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.sm-build {
+  font-size: 14.5px;
+  color: var(--forest-muted);
+}
+
+.sm-price-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cedar);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   СКРУГЛЁННЫЙ ХВОЙНЫЙ БАННЕР ВЫСТАВКИ (PLANTSSHOPRU T995)
+   ========================================================================== */
+.forest-banner-wrap {
+  padding: 64px 0;
+  background: var(--bg-white);
+}
+
+.forest-banner {
+  border-radius: var(--radius-xl);
+  background: var(--bg-forest);
+  color: #ffffff;
+  padding: 52px 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.forest-banner h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.forest-banner p {
+  margin: 0 0 18px;
+  font-size: 16.5px;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.banner-quote {
+  margin: 0 0 26px;
+  padding: 14px 18px;
+  border-left: 2.5px solid var(--cedar);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0 12px 12px 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.banner-quote cite {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 30px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.btn-outline-white:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.banner-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.banner-photo-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* ==========================================================================
+   ПАНЕЛЬ ФИЛЬТРОВ И ПОИСКА (CATALOG.HTML — PLANTSSHOPRU T2831)
+   ========================================================================== */
+.page-intro {
+  padding: 46px 0 24px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--forest-muted);
+  margin-bottom: 14px;
+}
+
+.breadcrumbs strong {
+  color: var(--forest);
+}
+
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 36px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.text-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.text-tab {
+  position: relative;
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--forest-muted);
+  cursor: pointer;
+}
+
+.text-tab.is-active {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.text-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2.5px;
+  background: var(--cedar);
+}
+
+.catalog-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tool-input,
+.tool-select {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-cream);
+  font-size: 14px;
+  color: var(--forest);
+}
+
+.tool-input {
+  min-width: 210px;
+}
+
+/* ==========================================================================
+   СТРАНИЦА ПРОЕКТА (PROJECT.HTML — ТОЛЬКО ФОТО И ИНФОРМАТИВНЫЕ ОПИСАНИЯ)
+   ========================================================================== */
+.proj-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.proj-media-col,
+.proj-config-col,
+.config-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gallery-stage {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-cream);
+}
+
+.gallery-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gal-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--forest);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.gal-prev {
+  left: 14px;
+}
+
+.gal-next {
+  right: 14px;
+}
+
+.gal-counter {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(20, 45, 33, 0.82);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.gal-expand {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.gallery-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.thumb-btn {
+  width: 86px;
+  height: 60px;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.thumb-btn.is-active {
+  border-color: var(--cedar);
+}
+
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.key-metrics-row {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.km-card {
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-light);
+  text-align: center;
+}
+
+.km-card strong {
+  display: block;
+  font-size: 16.5px;
+  color: var(--forest);
+}
+
+.km-card span {
+  font-size: 12px;
+  color: var(--forest-muted);
+}
+
+.config-card {
+  padding: 28px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-soft);
+}
+
+.proj-cat-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cedar);
+}
+
+.proj-title {
+  margin: 6px 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.tier-caption {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tier-card {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-light);
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tier-card strong {
+  font-size: 14px;
+}
+
+.tier-card small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.tier-card .tier-price {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tier-card.is-active {
+  background: var(--bg-forest);
+  border-color: var(--bg-forest);
+  color: #ffffff;
+}
+
+.tier-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tier-checklist li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--bg-cream);
+  font-size: 13.5px;
+}
+
+.tier-checklist li.is-excluded {
+  color: rgba(28, 51, 39, 0.45);
+}
+
+.check-mark {
+  font-weight: 700;
+  color: #1f7245;
+}
+
+.build-time-bar {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--bg-forest);
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.consult-cta-box {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--bg-cream);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.consult-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+}
+
+.consult-price-row strong {
+  font-size: 22px;
+  color: var(--forest);
+}
+
+.detailed-nodes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 44px;
+}
+
+.detail-node-card {
+  padding: 22px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+}
+
+.detail-node-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: var(--forest);
+}
+
+.detail-node-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--forest-muted);
+}
+
+.specs-table {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14.5px;
+}
+
+.spec-row dt {
+  color: var(--forest-muted);
+}
+
+.spec-row dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ==========================================================================
+   О ПРОИЗВОДСТВЕ, ШАГИ, ОТЗЫВЫ, FAQ И КОНТАКТЫ
+   ========================================================================== */
+.split-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.split-about img {
+  border-radius: 20px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  box-shadow: var(--shadow-soft);
+}
+
+.step-tag {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cedar);
+}
+
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.platform-card {
+  padding: 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.platform-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.platform-top strong {
+  font-size: 18px;
+}
+
+.platform-rating {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cedar);
+}
+
+.platform-cta {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  padding: 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.review-stars {
+  color: var(--cedar);
+}
+
+.review-text {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--forest-muted);
+  flex: 1;
+}
+
+.review-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--forest-muted);
+  border-top: 1px solid var(--bg-cream);
+  padding-top: 10px;
+}
+
+.review-foot a {
+  color: var(--cedar);
+  font-weight: 600;
+}
+
+/* 2x2 FAQ Аккордеон (plantsshopru T1118) */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.faq-item {
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.faq-btn {
+  width: 100%;
+  padding: 20px 22px;
+  border: 0;
+  background: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq-plus {
+  font-size: 20px;
+  color: var(--cedar);
+  transition: transform 0.25s ease;
+}
+
+.faq-item.is-open .faq-plus {
+  transform: rotate(45deg);
+}
+
+.faq-ans {
+  padding: 0 22px 20px;
+  font-size: 14.5px;
+  color: var(--forest-muted);
+}
+
+/* Контакты в 3 колонки (plantsshopru T1055) */
+.contacts-3col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.contact-col-card {
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-light);
+  text-align: center;
+}
+
+.contact-col-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--cedar);
+}
+
+.contact-col-card p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--forest);
+}
+
+.contact-map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.map-rounded {
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 400px;
+  border: 1px solid var(--border-light);
+}
+
+.map-rounded iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.contact-panel {
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.panel-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.panel-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.panel-pane h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--forest);
+}
+
+.panel-lead {
+  margin: 0;
+  font-size: 15px;
+  color: var(--forest-muted);
+}
+
+.visit-address-box {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.visit-address-box strong {
+  font-size: 16.5px;
+  color: var(--forest);
+}
+
+.visit-address-box span {
+  font-size: 13.5px;
+  color: var(--forest-muted);
+}
+
+.visit-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.visit-facts li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14.5px;
+  color: var(--forest);
+}
+
+.visit-facts li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cedar);
+}
+
+.q-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--forest-muted);
+}
+
+.q-field select {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--forest);
+  font-weight: 500;
+}
+
+.delivery-summary {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  border-left: 3px solid var(--cedar);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.delivery-summary strong {
+  font-size: 16px;
+  color: var(--forest);
+}
+
+.delivery-summary span {
+  font-size: 14px;
+  color: var(--forest-muted);
+}
+
+.panel-actions-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.panel-actions-col > a {
+  flex: 1 1 215px;
+  padding: 13px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.panel-subtle-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cedar);
+  align-self: flex-start;
+}
+
+.panel-subtle-link:hover {
+  color: var(--forest);
+}
+
+.copy-toast {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f7245;
+  min-height: 20px;
+}
+
+/* ==========================================================================
+   ТЁМНЫЙ ФУТЕР (PLANTSSHOPRU T457) И ЛАЙТБОКС
+   ========================================================================== */
+.site-footer {
+  background: var(--bg-dark);
+  color: #ffffff;
+  padding: 64px 0 48px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.footer-nav a:hover {
+  color: var(--cedar);
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: rgba(12, 22, 17, 0.92);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(20, 45, 33, 0.8);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.lightbox figure {
+  margin: 0;
+  max-width: 960px;
+  text-align: center;
+}
+
+.lightbox img {
+  max-height: 78vh;
+  margin-inline: auto;
+  border-radius: 10px;
+}
+
+.lightbox figcaption {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14.5px;
+}
+
+/* ==========================================================================
+   АДАПТИВ (ПЛАНШЕТЫ И СМАРТФОНЫ)
+   ========================================================================== */
+@media (max-width: 1060px) {
+  .site-header {
+    grid-template-columns: auto 1fr;
+  }
+
+  .header-nav,
+  .header-phone {
+    display: none;
+  }
+
+  .header-brand {
+    justify-self: start;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .forest-banner,
+  .proj-main-grid,
+  .split-about,
+  .contact-map-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-specs-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-dock-cell {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .lookbook-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .lookbook-item--tall {
+    grid-row: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .lookbook-item--wide {
+    grid-column: auto;
+    grid-row: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .lookbook-bottom-pair {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .lookbook-bottom-pair .lookbook-item {
+    aspect-ratio: 4 / 3;
+  }
+
+  .specs-matrix-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 18px 4px;
+  }
+
+  .cards-grid-3,
+  .detailed-nodes-grid,
+  .platforms-grid,
+  .reviews-grid,
+  .contacts-3col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .site-header-wrap {
+    padding: 0 12px;
+    top: 10px;
+  }
+
+  .site-header {
+    padding: 8px 14px;
+  }
+
+  .btn-header-cta {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .hero-cinema {
+    min-height: 520px;
+    border-radius: 22px;
+  }
+
+  .hero-cinema-content {
+    padding: 32px 22px 24px;
+  }
+
+  .hero-cinema-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 29, 21, 0.86) 0%,
+      rgba(13, 29, 21, 0.72) 60%,
+      rgba(13, 29, 21, 0.88) 100%
+    );
+  }
+
+  .hero-specs-dock {
+    margin: 0 14px 16px;
+    padding: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .hero-dock-cell strong {
+    font-size: 15px;
+  }
+
+  .hero-dock-cell span {
+    font-size: 11.5px;
+  }
+
+  .lookbook-bottom-pair,
+  .cards-grid-3,
+  .grid-4,
+  .detailed-nodes-grid,
+  .specs-table,
+  .tier-grid,
+  .platforms-grid,
+  .reviews-grid,
+  .faq-grid,
+  .contacts-3col {
+    grid-template-columns: 1fr;
+  }
+
+  .key-metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forest-banner,
+  .contact-panel {
+    padding: 26px 20px;
+  }
+
+  .sec-white,
+  .sec-cream {
+    padding: 56px 0;
+  }
+
+  .thumb-btn {
+    width: 72px;
+    height: 52px;
+  }
+}

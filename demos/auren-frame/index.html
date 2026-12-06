@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auren Frame — Современные каркасные дома для жизни за городом</title>
+  <meta name="description" content="Auren Frame — проектируем и строим современные каркасные и панорамные дома под ключ с продуманной архитектурой, тёплым контуром и гарантией 10 лет." />
+  <meta name="theme-color" content="#090A0C" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Фиксированная парящая шапка с матовым стеклом -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Auren Frame — наверх">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 23V11.5L14 4L24 11.5V23" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M9.5 23V14.5L14 10.5L18.5 14.5V23" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.72" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">Auren Frame</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#hero" class="nav-pill is-active">Главная</a>
+        <a href="#projects" class="nav-pill">Проекты</a>
+        <a href="#floorplan" class="nav-pill">Планировка</a>
+        <a href="#technology" class="nav-pill">Технология</a>
+        <a href="#about" class="nav-pill">О компании</a>
+        <a href="#contacts" class="nav-pill">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:+74950142890" class="glass-phone-pill">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.2 2.4H5.7L6.9 5.5L5.3 6.6C6.1 8.2 7.4 9.5 9 10.3L10.1 8.7L13.2 9.9V12.4C13.2 13.1 12.6 13.6 11.9 13.6C6.8 13.3 2.7 9.2 2.4 4.1C2.4 3.4 2.8 2.4 3.2 2.4Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span>+7 (495) 014-28-90</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Открыть меню"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#hero" class="mobile-nav-link">Главная</a>
+        <a href="#projects" class="mobile-nav-link">Проекты домов</a>
+        <a href="#floorplan" class="mobile-nav-link">Планировка</a>
+        <a href="#technology" class="mobile-nav-link">Технология</a>
+        <a href="#about" class="mobile-nav-link">О компании</a>
+        <a href="#contacts" class="mobile-nav-link">Контакты</a>
+        <button type="button" class="pill-btn pill-btn--white mobile-nav-cta" data-open-consult="Консультация по проекту">
+          Получить консультацию ↗
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ЭКРАН 1: HERO (Сумерки + Матовая тёмная типографика + 3 замыленные карточки) -->
+    <section class="hero-section" id="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img
+          src="./img/hero_house.jpg"
+          alt="Современный скандинавский каркасный дом Auren Frame с панорамным остеклением в вечернем лесу"
+          class="hero-bg-img"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-stage">
+        <div class="hero-left reveal-up">
+          <h1 class="hero-title" id="hero-title">
+            Современные<br />
+            каркасные дома<br />
+            для жизни<br />
+            за городом
+          </h1>
+
+          <p class="hero-subtitle">
+            Проектируем и строим тёплые, энергоэффективные дома под ключ с продуманной архитектурой и гарантией качества на каждом этапе.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="pill-btn pill-btn--white">
+              <span>Смотреть проекты</span>
+              <span class="pill-arrow" aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="pill-btn pill-btn--glass" data-open-consult="Общая консультация">
+              <span>Получить консультацию</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-metrics" aria-label="Ключевые показатели компании">
+          <div class="frosted-metric-card reveal-up" style="--delay: 80ms">
+            <strong>120+</strong>
+            <span>построенных<br />домов</span>
+          </div>
+          <div class="frosted-metric-card reveal-up" style="--delay: 160ms">
+            <strong>14</strong>
+            <span>лет опыта<br />в строительстве</span>
+          </div>
+          <div class="frosted-metric-card reveal-up" style="--delay: 240ms">
+            <strong>98%</strong>
+            <span>клиентов по<br />рекомендации</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ПОЛОСА ПАРТНЁРОВ «НАМ ДОВЕРЯЮТ» -->
+    <section class="partners-section" aria-label="Надёжные инженерные партнёры">
+      <div class="container">
+        <p class="partners-caption">Нам доверяют</p>
+        <div class="partners-row">
+          <div class="partner-mark">
+            <span class="partner-badge">ТН</span>
+            <span>ТЕХНОНИКОЛЬ</span>
+          </div>
+          <div class="partner-mark">
+            <span class="partner-word partner-word--wide">VELUX</span>
+          </div>
+          <div class="partner-mark">
+            <span class="partner-word partner-word--serif">Isover</span>
+          </div>
+          <div class="partner-mark">
+            <span class="partner-word partner-word--bold">GRAND LINE</span>
+          </div>
+          <div class="partner-mark">
+            <span class="partner-word">REHAU</span>
+          </div>
+          <div class="partner-mark">
+            <span class="partner-word partner-word--clean">Buderus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 2: О КОМПАНИИ (Текст слева + Коллаж из 2 фото справа) -->
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-copy reveal-up">
+          <span class="section-micro">О КОМПАНИИ</span>
+          <h2 class="section-heading" id="about-title">
+            Строим дома,<br />
+            в которые хочется<br />
+            возвращаться
+          </h2>
+          <p class="section-text">
+            Auren Frame — команда архитекторов, инженеров и строителей, объединённых идеей создавать современные каркасные дома, в которых комфорт, надёжность и лаконичная эстетика работают вместе.
+          </p>
+          <p class="section-text">
+            Мы контролируем каждый этап — от геологии участка и проектирования силового каркаса до сдачи готового дома с панорамным остеклением, чтобы вы получили предсказуемый результат.
+          </p>
+          <a href="#technology" class="pill-btn pill-btn--glass">
+            <span>Подробнее о технологии</span>
+            <span class="pill-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="about-collage reveal-up" style="--delay: 120ms">
+          <figure class="collage-frame collage-frame--wide">
+            <img
+              src="./img/about_wide.jpg"
+              alt="Загородный барнхаус Auren Frame с просторной террасой и панорамными окнами в сумерках"
+              loading="lazy"
+            />
+          </figure>
+          <figure class="collage-frame collage-frame--tall">
+            <img
+              src="./img/about_tall.jpg"
+              alt="Фасад из обожжённой лиственницы и угловое остекление дома Auren Frame"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПОЛОСА ДОСТИЖЕНИЙ (5 показателей с вертикальными разделителями) -->
+    <section class="achievements-section" aria-label="Наши достижения">
+      <div class="container">
+        <span class="section-micro">НАШИ ДОСТИЖЕНИЯ</span>
+        <div class="achievements-grid">
+          <div class="ach-item reveal-up">
+            <strong data-count="120" data-suffix="+">120+</strong>
+            <span>построенных<br />домов</span>
+          </div>
+          <div class="ach-item reveal-up" style="--delay: 60ms">
+            <strong data-count="14">14</strong>
+            <span>лет опыта<br />в строительстве</span>
+          </div>
+          <div class="ach-item reveal-up" style="--delay: 120ms">
+            <strong data-count="850" data-suffix="+">850+</strong>
+            <span>довольных<br />семей</span>
+          </div>
+          <div class="ach-item reveal-up" style="--delay: 180ms">
+            <strong>80 000 <small>м²</small></strong>
+            <span>построено<br />площадей</span>
+          </div>
+          <div class="ach-item reveal-up" style="--delay: 240ms">
+            <strong>10 <small>лет</small></strong>
+            <span>гарантия на несущие<br />конструкции</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 3: КАТАЛОГ ПРОЕКТОВ -->
+    <section class="projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="projects-head">
+          <div>
+            <span class="section-micro">КАТАЛОГ ПРОЕКТОВ</span>
+            <h2 class="section-heading" id="projects-title">Проекты домов</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Фильтр проектов">
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">Все</button>
+            <button type="button" class="filter-tab" data-filter="barn" role="tab" aria-selected="false">Барнхаус</button>
+            <button type="button" class="filter-tab" data-filter="glass" role="tab" aria-selected="false">Панорамные</button>
+            <button type="button" class="filter-tab" data-filter="single" role="tab" aria-selected="false">Одноэтажные</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Проект 1 -->
+          <article class="project-card reveal-up" data-category="barn glass" data-project-id="nord118">
+            <div class="project-media">
+              <img src="./img/hero_house.jpg" alt="Проект дома Auren Nord 118" loading="lazy" />
+              <span class="frosted-tag">118 м²</span>
+              <button type="button" class="frosted-circle-btn" data-open-project="nord118" aria-label="Подробнее о проекте Auren Nord 118">
+                ↗
+              </button>
+            </div>
+            <div class="project-body">
+              <div class="project-top-row">
+                <h3>Auren Nord 118</h3>
+                <span class="project-price">от 6,4 млн ₽</span>
+              </div>
+              <p class="project-specs">9 × 13 м · 3 спальни · второй свет 5,2 м · терраса 28 м²</p>
+            </div>
+          </article>
+
+          <!-- Проект 2 -->
+          <article class="project-card reveal-up" style="--delay: 70ms" data-category="glass single" data-project-id="glass142">
+            <div class="project-media">
+              <img src="./img/project_01.jpg" alt="Проект одноэтажного дома Auren Glass 142" loading="lazy" />
+              <span class="frosted-tag">142 м²</span>
+              <button type="button" class="frosted-circle-btn" data-open-project="glass142" aria-label="Подробнее о проекте Auren Glass 142">
+                ↗
+              </button>
+            </div>
+            <div class="project-body">
+              <div class="project-top-row">
+                <h3>Auren Glass 142</h3>
+                <span class="project-price">от 7,8 млн ₽</span>
+              </div>
+              <p class="project-specs">11 × 14 м · 3 спальни · плоская кровля · угловое остекление</p>
+            </div>
+          </article>
+
+          <!-- Проект 3 -->
+          <article class="project-card reveal-up" style="--delay: 140ms" data-category="glass" data-project-id="villa165">
+            <div class="project-media">
+              <img src="./img/project_02.jpg" alt="Проект двухэтажной виллы Auren Villa 165" loading="lazy" />
+              <span class="frosted-tag">165 м²</span>
+              <button type="button" class="frosted-circle-btn" data-open-project="villa165" aria-label="Подробнее о проекте Auren Villa 165">
+                ↗
+              </button>
+            </div>
+            <div class="project-body">
+              <div class="project-top-row">
+                <h3>Auren Villa 165</h3>
+                <span class="project-price">от 9,6 млн ₽</span>
+              </div>
+              <p class="project-specs">10 × 12 м · 2 этажа · 4 спальни · консольный балкон</p>
+            </div>
+          </article>
+
+          <!-- Проект 4 -->
+          <article class="project-card reveal-up" style="--delay: 210ms" data-category="barn single" data-project-id="forest96">
+            <div class="project-media">
+              <img src="./img/project_03.jpg" alt="Проект компактного барнхауса Auren Forest 96" loading="lazy" />
+              <span class="frosted-tag">96 м²</span>
+              <button type="button" class="frosted-circle-btn" data-open-project="forest96" aria-label="Подробнее о проекте Auren Forest 96">
+                ↗
+              </button>
+            </div>
+            <div class="project-body">
+              <div class="project-top-row">
+                <h3>Auren Forest 96</h3>
+                <span class="project-price">от 5,1 млн ₽</span>
+              </div>
+              <p class="project-specs">8 × 12 м · 2 спальни · панорамный фронтон · камин</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 4: ПЛАНИРОВКА ДОМА (Референс Glasshaven + Тёмная архитектурная таблица) -->
+    <section class="floorplan-section" id="floorplan" aria-labelledby="floorplan-title">
+      <div class="container">
+        <div class="floorplan-card reveal-up">
+          <div class="floorplan-left">
+            <span class="section-micro">ПЛАНИРОВОЧНЫЕ РЕШЕНИЯ</span>
+            <h2 class="section-heading floorplan-heading" id="floorplan-title">Планировка дома</h2>
+
+            <div class="plan-tabs" role="tablist" aria-label="Выбор планировки проекта">
+              <button type="button" class="plan-tab is-active" data-plan="nord118" role="tab" aria-selected="true">Auren Nord 118</button>
+              <button type="button" class="plan-tab" data-plan="glass142" role="tab" aria-selected="false">Auren Glass 142</button>
+              <button type="button" class="plan-tab" data-plan="villa165" role="tab" aria-selected="false">Auren Villa 165</button>
+            </div>
+
+            <p class="plan-total" id="plan-total">Общая площадь — 118 м²</p>
+
+            <ul class="plan-table" id="plan-table"></ul>
+          </div>
+
+          <div class="floorplan-right">
+            <div class="floorplan-visual-wrap">
+              <img
+                src="./img/floorplan_3d.jpg"
+                alt="Трёхмерная планировка помещений дома Auren Frame"
+                loading="lazy"
+              />
+              <span class="frosted-tag floorplan-badge" id="floorplan-badge">Auren Nord · 118 м²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 5: ПРЕИМУЩЕСТВА КАРКАСНОЙ ТЕХНОЛОГИИ (4 колонки + круглые замыленные иконки) -->
+    <section class="tech-section" id="technology" aria-labelledby="tech-title">
+      <div class="container">
+        <span class="section-micro" id="tech-title">ПРЕИМУЩЕСТВА КАРКАСНОЙ ТЕХНОЛОГИИ</span>
+
+        <div class="tech-grid">
+          <div class="tech-item reveal-up">
+            <div class="glass-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 11L12 4L20 11V19.5C20 20.1 19.6 20.5 19 20.5H5C4.4 20.5 4 20.1 4 19.5V11Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+                <path d="M9.5 15.5C9.5 13.8 12 11.5 12 11.5C12 11.5 14.5 13.8 14.5 15.5C14.5 16.9 13.4 18 12 18C10.6 18 9.5 16.9 9.5 15.5Z" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+            </div>
+            <h3>Тёплый контур</h3>
+            <p>
+              Многослойное перекрёстное утепление 250 мм и герметичная пароизоляция сохраняют комфортный микроклимат в любую погоду.
+            </p>
+          </div>
+
+          <div class="tech-item reveal-up" style="--delay: 70ms">
+            <div class="glass-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="5.5" width="16" height="14.5" rx="2" stroke="currentColor" stroke-width="1.25" />
+                <path d="M8 3.5V7M16 3.5V7M4 10H20" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+                <path d="M9 14.5L11 16.5L15 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Быстрые сроки</h3>
+            <p>
+              Заводская префаб-подготовка сухой строганой доски позволяет собрать силовой каркас и тёплый контур за 90 дней.
+            </p>
+          </div>
+
+          <div class="tech-item reveal-up" style="--delay: 140ms">
+            <div class="glass-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M14.5 6.5L17.5 9.5M6.5 17.5L17.5 6.5C18.3 5.7 19.5 5.7 20.2 6.4C20.9 7.1 20.9 8.3 20.1 9.1L9.1 20.1L5 21L5.9 16.9L6.5 17.5Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6.5 7.5L9.5 10.5M14 14L17.5 17.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Продуманная инженерия</h3>
+            <p>
+              Скрытая разводка электрики в негорючих каналах, приточно-вытяжная рекуперация и тёплые водяные полы уже в проекте.
+            </p>
+          </div>
+
+          <div class="tech-item reveal-up" style="--delay: 210ms">
+            <div class="glass-icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 10.5L12 4L20 10.5V19.5H4V10.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+                <rect x="9.5" y="13" width="5" height="6.5" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+            </div>
+            <h3>Индивидуальный проект</h3>
+            <p>
+              Адаптируем архитектуру, посадку по сторонам света и конфигурацию остекления под рельеф вашего участка и бюджет.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 6: ПОЛНОШИРИННЫЙ БАННЕР CTA «ГОТОВЫ НАЧАТЬ?» -->
+    <section class="cta-banner-section" aria-labelledby="cta-banner-title">
+      <div class="container">
+        <div class="cta-banner reveal-up">
+          <img
+            src="./img/about_wide.jpg"
+            alt=""
+            class="cta-banner-bg"
+            loading="lazy"
+            aria-hidden="true"
+          />
+          <div class="cta-banner-scrim" aria-hidden="true"></div>
+
+          <div class="cta-banner-content">
+            <div class="cta-banner-copy">
+              <span class="section-micro">ГОТОВЫ НАЧАТЬ?</span>
+              <h2 class="cta-banner-title" id="cta-banner-title">
+                Создадим ваш дом мечты<br />
+                вместе с Auren Frame
+              </h2>
+              <p class="cta-banner-sub">
+                Оставьте заявку — архитектор подготовит подборку планировок и предварительный расчёт стоимости под ваш участок.
+              </p>
+            </div>
+
+            <div class="cta-banner-actions">
+              <button type="button" class="pill-btn pill-btn--white" data-open-consult="Расчёт дома под участок">
+                <span>Получить консультацию</span>
+                <span class="pill-arrow" aria-hidden="true">↗</span>
+              </button>
+              <a href="#projects" class="pill-btn pill-btn--glass">
+                <span>Смотреть проекты</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ (4 колонки + круглые матовые социальные кнопки) -->
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#hero" class="brand" aria-label="Auren Frame — наверх">
+            <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M4 23V11.5L14 4L24 11.5V23" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="M9.5 23V14.5L14 10.5L18.5 14.5V23" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.72" stroke-linejoin="round" />
+            </svg>
+            <span class="brand-name">Auren Frame</span>
+          </a>
+
+          <p class="footer-tagline">
+            Строительство современных каркасных домов с панорамным остеклением под ключ.
+          </p>
+
+          <div class="social-pills" aria-label="Социальные сети">
+            <a href="#contacts" class="social-circle" title="Telegram" aria-label="Telegram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M21 4L3 11L9.5 13.5L18 7.5L11.5 14.5L17.5 19L21 4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contacts" class="social-circle" title="VK" aria-label="ВКонтакте">
+              <span class="social-text">VK</span>
+            </a>
+            <a href="#contacts" class="social-circle" title="YouTube" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="6" width="18" height="12" rx="3.5" stroke="currentColor" stroke-width="1.4" />
+                <path d="M10.5 9.5L15 12L10.5 14.5V9.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contacts" class="social-circle" title="WhatsApp" aria-label="WhatsApp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4A8 8 0 0 0 5.1 16.1L4 20L8.1 19A8 8 0 1 0 12 4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>МЕНЮ</h4>
+          <ul>
+            <li><a href="#hero">Главная</a></li>
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#floorplan">Планировка</a></li>
+            <li><a href="#technology">Технология</a></li>
+            <li><a href="#about">О компании</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>ПРОЕКТЫ</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-open-project="nord118">Auren Nord 118</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-project="glass142">Auren Glass 142</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-project="villa165">Auren Villa 165</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-project="forest96">Auren Forest 96</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-consult="Индивидуальный проект">Индивидуальный проект</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>КОМПАНИЯ</h4>
+          <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#technology">Тёплый контур</a></li>
+            <li><a href="#floorplan">Схема помещений</a></li>
+            <li><a href="#projects">Галерея объектов</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>КОНТАКТЫ</h4>
+          <ul class="footer-contacts-list">
+            <li>
+              <a href="tel:+74950142890">+7 (495) 014-28-90</a>
+            </li>
+            <li>
+              <a href="mailto:hello@aurenframe.ru">hello@aurenframe.ru</a>
+            </li>
+            <li>
+              <span>Москва, Пресненская наб., 12, офис 408</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Auren Frame · Архитектурный концепт для портфолио Egor.</span>
+        <div class="footer-legal">
+          <a href="#contacts">Политика конфиденциальности</a>
+          <a href="#contacts">Пользовательское соглашение</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ШТОРКА ДЕТАЛЕЙ ПРОЕКТА -->
+  <div class="overlay-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="project-drawer"
+    id="project-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="overlay-header">
+      <span class="section-micro" id="drawer-kicker">ПРОЕКТ AUREN FRAME</span>
+      <button type="button" class="frosted-circle-btn drawer-close" id="drawer-close-btn" aria-label="Закрыть карточку проекта">
+        ✕
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <h3 class="drawer-title" id="drawer-title">Auren Nord 118</h3>
+      <p class="drawer-specs" id="drawer-specs"></p>
+
+      <div class="drawer-photo-wrap">
+        <img id="drawer-photo" src="" alt="" />
+      </div>
+
+      <div class="package-switch" role="tablist" aria-label="Комплектация дома">
+        <button type="button" class="package-tab is-active" id="pkg-warm" data-pkg="warm" role="tab" aria-selected="true">
+          Тёплый контур
+        </button>
+        <button type="button" class="package-tab" id="pkg-turnkey" data-pkg="turnkey" role="tab" aria-selected="false">
+          Под ключ
+        </button>
+      </div>
+
+      <div class="package-price-box">
+        <span class="package-price-label">Ориентировочная стоимость</span>
+        <strong class="package-price-value" id="drawer-pkg-price">6 400 000 ₽</strong>
+      </div>
+
+      <ul class="drawer-scope" id="drawer-scope"></ul>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="pill-btn pill-btn--white" id="drawer-consult-btn">
+        <span>Запросить смету</span>
+        <span class="pill-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- МОДАЛКА КОНСУЛЬТАЦИИ -->
+  <div class="overlay-backdrop" id="modal-backdrop" hidden></div>
+  <div
+    class="consult-modal"
+    id="consult-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="overlay-header">
+      <div>
+        <span class="section-micro">КОНСУЛЬТАЦИЯ АРХИТЕКТОРА</span>
+        <h3 class="modal-title" id="modal-title">Обсудить ваш будущий дом</h3>
+      </div>
+      <button type="button" class="frosted-circle-btn drawer-close" id="modal-close-btn" aria-label="Закрыть окно">
+        ✕
+      </button>
+    </div>
+
+    <form class="consult-form" id="consult-form">
+      <label class="form-field">
+        <span>Интересующий проект</span>
+        <select id="consult-project">
+          <option value="Auren Nord 118">Auren Nord 118 (118 м²)</option>
+          <option value="Auren Glass 142">Auren Glass 142 (142 м²)</option>
+          <option value="Auren Villa 165">Auren Villa 165 (165 м²)</option>
+          <option value="Auren Forest 96">Auren Forest 96 (96 м²)</option>
+          <option value="Индивидуальный проект">Индивидуальное проектирование</option>
+        </select>
+      </label>
+
+      <label class="form-field">
+        <span>Ваше имя</span>
+        <input type="text" id="consult-name" placeholder="Как к вам обращаться" required />
+      </label>
+
+      <label class="form-field">
+        <span>Телефон или Telegram</span>
+        <input type="text" id="consult-contact" placeholder="+7 (900) 000-00-00 или @username" required />
+      </label>
+
+      <div class="consult-status" id="consult-status" hidden></div>
+
+      <button type="submit" class="pill-btn pill-btn--white consult-submit">
+        <span>Отправить заявку</span>
+        <span class="pill-arrow" aria-hidden="true">↗</span>
+      </button>
+    </form>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

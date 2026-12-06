@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакты, выставка и карта проезда — Саубаныч</title>
+  <meta name="theme-color" content="#11241b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script defer src="./vendor/lenis/lenis.min.js"></script>
+  <script defer src="./vendor/gsap/gsap.min.js"></script>
+  <script defer src="./vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="./vendor/motion/motion.js"></script>
+  <script defer src="./vendor/studio-stack.js"></script>
+  <script type="module" src="./contacts.js"></script>
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="./index.html">Главная</a>
+          <span>/</span>
+          <strong>Контакты и выставка</strong>
+        </nav>
+
+        <div data-reveal>
+          <h1 class="sec-title">Выставка в Челябинске и связь с мастером</h1>
+          <p class="sec-lead">
+            Открыты ежедневно с 09:00 до 18:00 — приезжайте посмотреть бани «Сильва» на Свердловском тракте, 1ж/20
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-white" style="padding-top: 24px;">
+      <div class="container">
+        <div class="contacts-3col" data-reveal>
+          <div class="contact-col-card">
+            <h3>Телефоны</h3>
+            <p>
+              <a href="tel:+79514830466">+7 (951) 483-04-66</a><br />
+              <a href="tel:+79822813087">+7 (982) 281-30-87</a>
+            </p>
+          </div>
+
+          <div class="contact-col-card">
+            <h3>Площадка и производство</h3>
+            <p>
+              г. Челябинск, Свердловский тракт, 1ж/20<br />
+              <small style="color: var(--forest-muted);">у ТК «Орбита» / рынок «Кирпич» · цех в с. Сары</small>
+            </p>
+          </div>
+
+          <div class="contact-col-card">
+            <h3>Почта и ВКонтакте</h3>
+            <p>
+              <a href="mailto:saubanich@mail.ru">saubanich@mail.ru</a><br />
+              <a href="https://vk.com/saubanich" target="_blank" rel="noopener noreferrer" style="color: var(--cedar); font-weight: 700;">
+                vk.com/saubanich ↗
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-map-grid">
+          <div class="map-rounded" data-reveal>
+            <iframe
+              title="Карта проезда на выставку Саубаныч — Свердловский тракт, 1ж/20"
+              src="https://yandex.ru/map-widget/v1/?ll=61.368548%2C55.233434&z=16&pt=61.368548%2C55.233434,pm2gnm"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <section class="contact-panel" id="contact-panel" data-reveal data-delay="90" aria-label="Связь и расчёт доставки">
+            <nav class="panel-tabs" role="tablist" aria-label="Способ обращения">
+              <button
+                type="button"
+                class="text-tab is-active"
+                role="tab"
+                id="tab-btn-visit"
+                aria-selected="true"
+                data-tab="visit"
+              >
+                Приехать на выставку
+              </button>
+              <button
+                type="button"
+                class="text-tab"
+                role="tab"
+                id="tab-btn-delivery"
+                aria-selected="false"
+                data-tab="delivery"
+              >
+                Расчёт с доставкой
+              </button>
+            </nav>
+
+            <!-- ВКЛАДКА 1: ПРИЕХАТЬ НА ВЫСТАВКУ -->
+            <div class="panel-pane" id="pane-visit" role="tabpanel" aria-labelledby="tab-btn-visit">
+              <h2>Выставочная площадка в Челябинске</h2>
+
+              <div class="visit-address-box">
+                <strong>г. Челябинск, Свердловский тракт, 1ж/20</strong>
+                <span>У ТК «Орбита» / рынок «Кирпич» · ежедневно 09:00–18:00</span>
+              </div>
+
+              <ul class="visit-facts">
+                <li>Готовые образцы бань «Сильва» стоят прямо на площадке</li>
+                <li>Можно зайти внутрь парной и оценить брус 100×150 мм</li>
+                <li>Обсудить планировку, печь и доставку с мастером на месте</li>
+              </ul>
+
+              <div class="panel-actions-col">
+                <a href="tel:+79514830466" class="btn-cedar" style="flex: 1;">
+                  Позвонить +7 (951) 483-04-66
+                </a>
+                <a
+                  href="https://yandex.ru/maps/org/saubanych/133040196407/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-forest-outline"
+                  style="flex: 1;"
+                >
+                  Маршрут в Яндекс Картах ↗
+                </a>
+              </div>
+
+              <a
+                href="https://vk.me/saubanich"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="panel-subtle-link"
+              >
+                Написать в ВКонтакте ↗
+              </a>
+            </div>
+
+            <!-- ВКЛАДКА 2: РАСЧЁТ С ДОСТАВКОЙ -->
+            <div class="panel-pane" id="pane-delivery" role="tabpanel" aria-labelledby="tab-btn-delivery" hidden>
+              <h2>Узнать стоимость с доставкой</h2>
+              <p class="panel-lead">
+                Доставляем готовые бани по Челябинской, Свердловской, Курганской и Тюменской областям.
+              </p>
+
+              <label class="q-field">
+                <span>Модель</span>
+                <select id="q-model"></select>
+              </label>
+
+              <label class="q-field">
+                <span>Область доставки</span>
+                <select id="q-region">
+                  <option value="Челябинск и Челябинская область">Челябинск и Челябинская область</option>
+                  <option value="Свердловская область">Свердловская область</option>
+                  <option value="Курганская область">Курганская область</option>
+                  <option value="Тюменская область">Тюменская область</option>
+                </select>
+              </label>
+
+              <div class="delivery-summary" id="delivery-summary">
+                <strong id="ds-main">Сильва Каркас 6 · 2,4 × 6 м · от 390 000 ₽</strong>
+                <span id="ds-meta">Минвата 100 мм · сборка 10–14 дней · Челябинск и Челябинская область</span>
+              </div>
+
+              <div class="panel-actions-col">
+                <a
+                  id="q-vk-link"
+                  href="https://vk.me/saubanich"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-cedar"
+                  style="flex: 1;"
+                >
+                  Уточнить доставку в ВК ↗
+                </a>
+                <a href="tel:+79514830466" class="btn-forest-outline">
+                  Позвонить +7 (951) 483-04-66
+                </a>
+              </div>
+
+              <p class="copy-toast" id="q-copy-toast" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-root"></div>
+</body>
+</html>

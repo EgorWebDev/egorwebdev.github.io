@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Проект бани — Саубаныч | Комплектация, фото и характеристики</title>
+  <meta name="theme-color" content="#11241b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./vendor/lenis/lenis.css" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script defer src="./vendor/lenis/lenis.min.js"></script>
+  <script defer src="./vendor/gsap/gsap.min.js"></script>
+  <script defer src="./vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="./vendor/motion/motion.js"></script>
+  <script defer src="./vendor/studio-stack.js"></script>
+  <script type="module" src="./project.js"></script>
+</head>
+<body>
+  <div id="site-header-root"></div>
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="./index.html">Главная</a>
+          <span>/</span>
+          <a href="./catalog.html">Каталог</a>
+          <span>/</span>
+          <strong id="bc-title">Сильва Каркас 6</strong>
+        </nav>
+
+        <div class="proj-main-grid">
+          <!-- ГАЛЕРЕЯ РЕАЛЬНЫХ ФОТОГРАФИЙ (БЕЗ 3D) -->
+          <div class="proj-media-col" data-reveal>
+            <div class="gallery-stage">
+              <img id="gallery-main-img" src="./img/real/exterior-6x24.jpg" alt="" />
+              <button type="button" class="gal-arrow gal-prev" id="gal-prev" aria-label="Предыдущее фото">←</button>
+              <button type="button" class="gal-arrow gal-next" id="gal-next" aria-label="Следующее фото">→</button>
+              <span class="gal-counter" id="gal-counter">1 / 4</span>
+              <button type="button" class="gal-expand" id="gal-expand" aria-label="Открыть во весь экран">↗</button>
+            </div>
+            <div class="gallery-thumbs" id="gallery-thumbs"></div>
+
+            <div class="key-metrics-row" id="key-metrics-row"></div>
+          </div>
+
+          <!-- КОМПЛЕКТАЦИЯ И РАСЧЁТ -->
+          <aside class="proj-config-col" data-reveal data-delay="90">
+            <div class="config-card">
+              <span class="proj-cat-label" id="proj-cat-label">Каркасные бани</span>
+              <h1 class="proj-title" id="proj-title">Сильва Каркас 6</h1>
+
+              <span class="tier-caption">Выберите комплектацию</span>
+              <div class="tier-grid" id="tier-grid"></div>
+
+              <span class="tier-caption">Состав комплектации</span>
+              <ul class="tier-checklist" id="tier-checklist"></ul>
+
+              <div class="build-time-bar">
+                <span>Срок изготовления и подготовки</span>
+                <strong id="proj-build-time">10–14 дней</strong>
+              </div>
+
+              <div class="consult-cta-box">
+                <div class="consult-price-row">
+                  <span>Стоимость выбранной комплектации</span>
+                  <strong id="selected-tier-price">390 000 ₽</strong>
+                </div>
+                <a id="proj-calc-link" href="./contacts.html?tab=delivery" class="btn-cedar" style="width: 100%;">
+                  Рассчитать доставку
+                </a>
+                <a id="proj-vk-btn" href="https://vk.me/saubanich" target="_blank" rel="noopener noreferrer" class="btn-forest-outline" style="width: 100%;">
+                  Написать в ВК «Саубаныч» ↗
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИНФОРМАТИВНОЕ ОПИСАНИЕ ПО 6 УЗЛАМ + ХАРАКТЕРИСТИКИ -->
+    <section class="sec-cream">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div>
+            <h2 class="sec-title">Подробное устройство бани</h2>
+            <p class="sec-lead" id="proj-story-text"></p>
+          </div>
+        </div>
+
+        <div class="detailed-nodes-grid" id="detailed-nodes-grid"></div>
+
+        <h3 style="margin: 0 0 18px; font-size: 22px;">Технические параметры</h3>
+        <dl class="specs-table" id="specs-table"></dl>
+      </div>
+    </section>
+
+    <!-- РЕАЛЬНЫЕ МАТЕРИАЛЫ И ОСНАЩЕНИЕ -->
+    <section class="sec-white">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div>
+            <h2 class="sec-title">Реальные материалы в наших банях</h2>
+            <p class="sec-lead">Нажмите на фото, чтобы рассмотреть печи, вагонку и комнаты отдыха крупно</p>
+          </div>
+          <a href="./about.html" class="sec-link">Все фото с производства →</a>
+        </div>
+
+        <div class="grid-4" id="proj-materials-grid"></div>
+      </div>
+    </section>
+
+    <!-- ДРУГИЕ МОДЕЛИ -->
+    <section class="sec-cream">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div>
+            <h2 class="sec-title">Другие модели линейки «Сильва»</h2>
+          </div>
+          <a href="./catalog.html" class="sec-link">Весь каталог →</a>
+        </div>
+
+        <div class="cards-grid-3" id="more-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-root"></div>
+</body>
+</html>
