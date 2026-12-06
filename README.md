@@ -1,12 +1,11 @@
-Главное портфолио: https://egor1910www-star.github.io/Portfolio/
+портфолио: https://egorwebdev.github.io/
 
-Бани «Саубаныч»: https://egor1910www-star.github.io/Portfolio/demos/saubanych-banya/
+Бани «Саубаныч»: https://egorwebdev.github.io/demos/saubanych-banya/
 
-Botanica Coffee: https://egor1910www-star.github.io/Portfolio/demos/botanica-coffee/
+Botanica Coffee: https://egorwebdev.github.io/demos/botanica-coffee/
 
-Sauber Auto: https://egor1910www-star.github.io/Portfolio/demos/sauber-auto/
+Sauber Auto: https://egorwebdev.github.io/demos/sauber-auto/
 
-Auren Frame: https://egor1910www-star.github.io/Portfolio/demos/auren-frame/
+Auren Frame: https://egorwebdev.github.io/demos/auren-frame/
 
-Ремонт колёс (Челябинск): https://egor1910www-star.github.io/Portfolio/demos/remont-koles-chel/
-
+Ремонт колёс (Челябинск): https://egorwebdev.github.io/demos/remont-koles-chel/
