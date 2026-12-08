@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Частые вопросы и база знаний (FAQ) — Ремонт колес · Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <div class="curtain-road">
+      <div class="curtain-trail"></div>
+      <div class="curtain-wheel-wrap">
+        <div class="curtain-wheel-shadow"></div>
+        <svg class="curtain-wheel" viewBox="0 0 128 128" fill="none">
+          <circle cx="64" cy="64" r="60" fill="#141519" />
+          <circle cx="64" cy="64" r="59.5" stroke="#3A3D45" stroke-width="5" stroke-dasharray="7 5" />
+          <circle cx="64" cy="64" r="51" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+          <circle cx="64" cy="64" r="43" fill="#0A0B0E" stroke="#FFFFFF" stroke-width="4" />
+          <circle cx="64" cy="64" r="38" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" />
+          <g stroke="#F0F2F5" stroke-width="3.6" stroke-linecap="round">
+            <path d="M59.5 50.5L54.2 24.5M68.5 50.5L73.8 24.5" />
+            <path d="M59.5 50.5L54.2 24.5M68.5 50.5L73.8 24.5" transform="rotate(72 64 64)" />
+            <path d="M59.5 50.5L54.2 24.5M68.5 50.5L73.8 24.5" transform="rotate(144 64 64)" />
+            <path d="M59.5 50.5L54.2 24.5M68.5 50.5L73.8 24.5" transform="rotate(216 64 64)" />
+            <path d="M59.5 50.5L54.2 24.5M68.5 50.5L73.8 24.5" transform="rotate(288 64 64)" />
+          </g>
+          <circle cx="64" cy="64" r="14" fill="#181A1F" stroke="#FFFFFF" stroke-width="2.2" />
+          <g fill="#FFFFFF">
+            <circle cx="64" cy="54.8" r="2.3" />
+            <circle cx="64" cy="54.8" r="2.3" transform="rotate(72 64 64)" />
+            <circle cx="64" cy="54.8" r="2.3" transform="rotate(144 64 64)" />
+            <circle cx="64" cy="54.8" r="2.3" transform="rotate(216 64 64)" />
+            <circle cx="64" cy="54.8" r="2.3" transform="rotate(288 64 64)" />
+          </g>
+          <circle cx="64" cy="64" r="5" fill="#FFFFFF" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="catalog-backdrop" id="catalogBackdrop">
+    <div class="catalog-modal">
+      <div class="cm-left" id="cmLeft"></div>
+      <div class="cm-right">
+        <div class="cm-head">
+          <h2 id="cmTitle" style="font-size:1.15rem; font-weight:700;">Все 12 операций студии</h2>
+          <button type="button" class="cm-close" id="cmClose">✕</button>
+        </div>
+        <div class="cm-grid" id="cmGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-main">
+    <main>
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <div class="bento-surface">
+            <div class="page-top-bar">
+              <a href="index.html" class="brand-lockup" aria-label="Ремонт колес Studio — На главную">
+                <span class="brand-emblem">
+                  <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.4" />
+                    <circle cx="24" cy="24" r="17.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7" />
+                    <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                      <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" />
+                      <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(72 24 24)" />
+                      <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(144 24 24)" />
+                      <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(216 24 24)" />
+                      <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(288 24 24)" />
+                    </g>
+                    <circle cx="24" cy="24" r="6.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" />
+                    <g fill="currentColor">
+                      <circle cx="24" cy="20.2" r="0.95" />
+                      <circle cx="24" cy="20.2" r="0.95" transform="rotate(72 24 24)" />
+                      <circle cx="24" cy="20.2" r="0.95" transform="rotate(144 24 24)" />
+                      <circle cx="24" cy="20.2" r="0.95" transform="rotate(216 24 24)" />
+                      <circle cx="24" cy="20.2" r="0.95" transform="rotate(288 24 24)" />
+                    </g>
+                    <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="brand-text">
+                  <span class="brand-title-row">
+                    <span class="brand-name">РЕМОНТ КОЛЕС</span>
+                    <span class="brand-pill">STUDIO</span>
+                  </span>
+                  <span class="brand-sub mono">ПРАВКА ДИСКОВ · TIG · ДЕТЕЙЛИНГ</span>
+                </span>
+              </a>
+              <div class="page-top-meta mono">
+                <span>ЕЖЕДНЕВНО 09:00–21:00</span>
+                <a href="tel:+79000004812" class="hero-live-badge" style="font-weight:700;">+7 (900) 000-48-12</a>
+              </div>
+            </div>
+
+            <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:12px;"><a href="index.html">Главная</a> / База знаний (FAQ)</div>
+            <h1 class="section-title">Частые вопросы и ответы</h1>
+            <p class="section-desc" style="margin-top:14px; max-width:680px;">
+              Разобрали ключевые вопросы по правке дисков, сварке трещин аргоном, фиксированным тарифам и обслуживанию низкопрофильных шин.
+            </p>
+
+            <div class="faq-list" id="fullFaqList" style="margin-top:32px;"></div>
+
+            <div style="margin-top:36px; display:flex; flex-wrap:wrap; gap:14px;">
+              <a href="catalog.html" class="btn-black magnetic-btn">Перейти в каталог услуг →</a>
+              <a href="contacts.html" class="btn-white-outline">Записаться в бокс</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-board">
+        <div class="footer-bottom" style="padding-top:0;">
+          <span>© 2026 Ремонт колес · Studio · Автоквартал Южный, Проектируемый проезд, 14, бокс 3</span>
+          <a href="tel:+79000004812" class="mono">+7 (900) 000-48-12</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="bottom-dock-wrap">
+    <nav class="bottom-dock" aria-label="Нижняя навигация">
+      <a href="index.html" class="dock-brand" aria-label="На главную">
+        <svg width="22" height="22" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.4" />
+          <circle cx="24" cy="24" r="17.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7" />
+          <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" />
+            <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(72 24 24)" />
+            <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(144 24 24)" />
+            <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(216 24 24)" />
+            <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(288 24 24)" />
+          </g>
+          <circle cx="24" cy="24" r="6.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" />
+          <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+        </svg>
+      </a>
+      <div class="dock-nav-area" id="dockNavArea">
+        <span class="dock-pill-bg" id="dockPillBg" aria-hidden="true"></span>
+        <a href="index.html" class="dock-link">Главная</a>
+        <a href="catalog.html" class="dock-link">Каталог</a>
+        <a href="about.html" class="dock-link">Студия</a>
+        <a href="faq.html" class="dock-link is-active">FAQ</a>
+        <a href="contacts.html" class="dock-link">Контакты</a>
+        <div class="dock-wheel-track" aria-hidden="true">
+          <div class="dock-track-fill" id="dockTrackFill"></div>
+          <svg class="dock-wheel" id="dockWheel" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" fill="#17181C" />
+            <circle cx="32" cy="32" r="29" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="4.2 3.2" />
+            <circle cx="32" cy="32" r="24.5" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+            <circle cx="32" cy="32" r="21" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="2.6" />
+            <g stroke="#F2F3F5" stroke-width="2.1" stroke-linecap="round">
+              <path d="M30.2 25.5L27.5 11.8M33.8 25.5L36.5 11.8" />
+              <path d="M30.2 25.5L27.5 11.8M33.8 25.5L36.5 11.8" transform="rotate(72 32 32)" />
+              <path d="M30.2 25.5L27.5 11.8M33.8 25.5L36.5 11.8" transform="rotate(144 32 32)" />
+              <path d="M30.2 25.5L27.5 11.8M33.8 25.5L36.5 11.8" transform="rotate(216 32 32)" />
+              <path d="M30.2 25.5L27.5 11.8M33.8 25.5L36.5 11.8" transform="rotate(288 32 32)" />
+            </g>
+            <circle cx="32" cy="32" r="6" fill="#FFFFFF" />
+            <g fill="#0D0D0D">
+              <circle cx="32" cy="28.2" r="1.15" />
+              <circle cx="32" cy="28.2" r="1.15" transform="rotate(72 32 32)" />
+              <circle cx="32" cy="28.2" r="1.15" transform="rotate(144 32 32)" />
+              <circle cx="32" cy="28.2" r="1.15" transform="rotate(216 32 32)" />
+              <circle cx="32" cy="28.2" r="1.15" transform="rotate(288 32 32)" />
+            </g>
+            <circle cx="32" cy="32" r="1.2" fill="#0D0D0D" />
+          </svg>
+        </div>
+      </div>
+      <div class="dock-actions">
+        <button type="button" class="dock-icon-btn" data-open-catalog aria-label="Разделы">
+          <svg width="22" height="22" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.4" />
+            <circle cx="24" cy="24" r="17.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7" />
+            <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" />
+              <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(72 24 24)" />
+              <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(144 24 24)" />
+              <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(216 24 24)" />
+              <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(288 24 24)" />
+            </g>
+            <circle cx="24" cy="24" r="6.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+          </svg>
+        </button>
+        <a href="contacts.html" class="dock-cta">Запись</a>
+      </div>
+    </nav>
+  </div>
+
+  <script src="vendor/lenis/lenis.min.js"></script>
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="vendor/studio-stack.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

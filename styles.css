@@ -1018,6 +1018,12 @@ main {
   justify-content: space-between;
 }
 
+/* CASE 06: Wheels Studio (12 Columns Full-Width Bento Flagship) */
+.case-card--wheels {
+  background: linear-gradient(145deg, #121218 0%, #0c0c10 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
 .vpn-widget {
   position: relative;
   z-index: 5;

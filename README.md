@@ -8,4 +8,4 @@ Sauber Auto: https://egorwebdev.github.io/demos/sauber-auto/
 
 Auren Frame: https://egorwebdev.github.io/demos/auren-frame/
 
-Ремонт колёс (Челябинск): https://egorwebdev.github.io/demos/remont-koles-chel/
+Ремонт колес · Studio: https://egorwebdev.github.io/demos/remont-koles-chel/

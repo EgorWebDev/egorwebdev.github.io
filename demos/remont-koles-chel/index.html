@@ -3,779 +3,642 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ремонт колес — Правка литых дисков, TIG-сварка в аргоне и шиномонтаж | Челябинск, Артиллерийская 43/1</title>
-  <meta name="description" content="Профильная мастерская на Артиллерийской, 43/1 в Челябинске: осевая и радиальная правка литых, кованых и мото-дисков на гидравлическом стенде, сварка трещин в аргоне TIG AC/DC, ремонт боковых порезов и точная балансировка." />
+  <title>Ремонт колес · Studio — Правка литых дисков, аргон TIG и шиномонтаж</title>
+  <meta name="description" content="Колёсная студия: гидравлическая правка литых и кованых дисков с контролем по индикатору, сварка в аргоне TIG AC/DC, шиномонтаж RunFlat и вулканизация порезов." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Верхняя инженерная панель навигации -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Ремонт колес — наверх">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <circle cx="16" cy="16" r="13.5" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.85" />
-            <circle cx="16" cy="16" r="8.5" stroke="#8EA4B8" stroke-width="1" stroke-dasharray="3 2" />
-            <circle cx="16" cy="16" r="2.6" fill="#C8824B" />
-            <path d="M16 2.5V7M16 25V29.5M2.5 16H7M25 16H29.5" stroke="currentColor" stroke-width="1.2" />
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-title">РЕМОНТ КОЛЕС</span>
-          <span class="brand-sub mono">АРТИЛЛЕРИЙСКАЯ, 43/1 · ЧЕЛЯБИНСК</span>
-        </span>
-      </a>
-
-      <nav class="main-nav" aria-label="Основная навигация">
-        <a href="#catalog" class="nav-link"><span class="mono nav-index">01</span>Технологии</a>
-        <a href="#anatomy" class="nav-link"><span class="mono nav-index">02</span>Геометрия узлов</a>
-        <a href="#standards" class="nav-link"><span class="mono nav-index">03</span>Регламент</a>
-        <a href="#contacts" class="nav-link"><span class="mono nav-index">04</span>Маршрут</a>
-      </nav>
-
-      <div class="header-actions">
-        <div class="work-indicator mono" title="Работаем ежедневно с 09:00 до 20:00">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>09:00–20:00</span>
-        </div>
-        <a href="tel:+79124757767" class="header-phone mono">+7 (912) 475-77-67</a>
+  <!-- Шторка перехода между страницами с крупным реалистичным колесом -->
+  <div class="page-curtain" id="pageCurtain" aria-hidden="true">
+    <div class="curtain-road">
+      <div class="curtain-trail"></div>
+      <div class="curtain-wheel-wrap">
+        <div class="curtain-wheel-shadow"></div>
+        <svg class="curtain-wheel" viewBox="0 0 128 128" fill="none">
+          <circle cx="64" cy="64" r="60" fill="#141519" />
+          <circle cx="64" cy="64" r="59.5" stroke="#3A3D45" stroke-width="5" stroke-dasharray="7 5" />
+          <circle cx="64" cy="64" r="51" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+          <circle cx="64" cy="64" r="43" fill="#0A0B0E" stroke="#FFFFFF" stroke-width="4" />
+          <circle cx="64" cy="64" r="38" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" />
+          <g stroke="#F0F2F5" stroke-width="3.6" stroke-linecap="round">
+            <g><path d="M59.5 50.5L54.2 24.5M68.5 50.5L73.8 24.5" /></g>
+            <g transform="rotate(72 64 64)"><path d="M59.5 50.5L54.2 24.5M68.5 50.5L73.8 24.5" /></g>
+            <g transform="rotate(144 64 64)"><path d="M59.5 50.5L54.2 24.5M68.5 50.5L73.8 24.5" /></g>
+            <g transform="rotate(216 64 64)"><path d="M59.5 50.5L54.2 24.5M68.5 50.5L73.8 24.5" /></g>
+            <g transform="rotate(288 64 64)"><path d="M59.5 50.5L54.2 24.5M68.5 50.5L73.8 24.5" /></g>
+          </g>
+          <g stroke="#C6CBD2" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.75">
+            <path d="M61 50L58.5 23.5M67 50L69.5 23.5" />
+            <path d="M61 50L58.5 23.5M67 50L69.5 23.5" transform="rotate(72 64 64)" />
+            <path d="M61 50L58.5 23.5M67 50L69.5 23.5" transform="rotate(144 64 64)" />
+            <path d="M61 50L58.5 23.5M67 50L69.5 23.5" transform="rotate(216 64 64)" />
+            <path d="M61 50L58.5 23.5M67 50L69.5 23.5" transform="rotate(288 64 64)" />
+          </g>
+          <circle cx="64" cy="64" r="14" fill="#181A1F" stroke="#FFFFFF" stroke-width="2.2" />
+          <g fill="#FFFFFF">
+            <circle cx="64" cy="54.8" r="2.3" />
+            <circle cx="64" cy="54.8" r="2.3" transform="rotate(72 64 64)" />
+            <circle cx="64" cy="54.8" r="2.3" transform="rotate(144 64 64)" />
+            <circle cx="64" cy="54.8" r="2.3" transform="rotate(216 64 64)" />
+            <circle cx="64" cy="54.8" r="2.3" transform="rotate(288 64 64)" />
+          </g>
+          <circle cx="64" cy="64" r="5" fill="#FFFFFF" />
+        </svg>
       </div>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <!-- ПЕРВЫЙ ЭКРАН: Прецизионный стенд + интерактивный 60fps Canvas -->
-    <section class="hero" id="hero">
-      <canvas id="wheelFieldCanvas" class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-vignette" aria-hidden="true"></div>
+  <!-- Модальный 2-колоночный навигатор разделов (без поиска) -->
+  <div class="catalog-backdrop" id="catalogBackdrop" role="dialog" aria-modal="true" aria-label="Разделы и услуги">
+    <div class="catalog-modal">
+      <div class="cm-left" id="cmLeft"></div>
+      <div class="cm-right">
+        <div class="cm-head">
+          <h2 id="cmTitle" style="font-size:1.15rem; font-weight:700;">Все 12 операций студии</h2>
+          <button type="button" class="cm-close" id="cmClose" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="cm-grid" id="cmGrid"></div>
+      </div>
+    </div>
+  </div>
 
-      <!-- Угловые метрологические метки -->
-      <div class="reticle reticle-tl mono" aria-hidden="true">+ REF // 55.1725°N 61.4259°E</div>
-      <div class="reticle reticle-tr mono" aria-hidden="true">CALIBRATION // DIAL 0.01 MM +</div>
+  <div class="app-main">
+    <!-- ПЕРВЫЙ ЭКРАН: Логотип-блок, информативный текст, ручные стрелки слайдера -->
+    <section class="hero-board" id="top">
+      <div class="hero-grid-clean">
+        <div class="hero-copy-col">
+          <div class="hero-top-meta">
+            <a href="index.html" class="brand-lockup" aria-label="Ремонт колес Studio — На главную">
+              <span class="brand-emblem">
+                <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.4" />
+                  <circle cx="24" cy="24" r="17.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7" />
+                  <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                    <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" />
+                    <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(72 24 24)" />
+                    <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(144 24 24)" />
+                    <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(216 24 24)" />
+                    <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(288 24 24)" />
+                  </g>
+                  <circle cx="24" cy="24" r="6.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" />
+                  <g fill="currentColor">
+                    <circle cx="24" cy="20.2" r="0.95" />
+                    <circle cx="24" cy="20.2" r="0.95" transform="rotate(72 24 24)" />
+                    <circle cx="24" cy="20.2" r="0.95" transform="rotate(144 24 24)" />
+                    <circle cx="24" cy="20.2" r="0.95" transform="rotate(216 24 24)" />
+                    <circle cx="24" cy="20.2" r="0.95" transform="rotate(288 24 24)" />
+                  </g>
+                  <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-title-row">
+                  <span class="brand-name">РЕМОНТ КОЛЕС</span>
+                  <span class="brand-pill">STUDIO</span>
+                </span>
+                <span class="brand-sub mono">ПРАВКА ДИСКОВ · TIG · ДЕТЕЙЛИНГ</span>
+              </span>
+            </a>
 
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow mono">
-            <span class="eyebrow-tag">WHEEL METROLOGY LAB</span>
-            <span class="eyebrow-sep">/</span>
-            <span>ЛИТЫЕ · КОВАНЫЕ · МОТО ДИСКИ</span>
+            <span class="hero-live-badge"><span class="hero-live-dot"></span>ЕЖЕДНЕВНО 09:00–21:00</span>
           </div>
 
-          <h1 class="hero-title">
-            Прецизионная правка дисков, сварка в&nbsp;аргоне и&nbsp;шиномонтаж
-          </h1>
+          <div class="hero-h1-wrap">
+            <h1 class="hero-display-h1">
+              Ремонт дисков<br>и детейлинг
+            </h1>
+            <p class="hero-lead-clean">
+              Восстанавливаем геометрию литых, кованых и мото-дисков на гидравлическом стенде, варим трещины в чистом аргоне TIG и обслуживаем шины RunFlat с фиксированными тарифами.
+            </p>
 
-          <p class="hero-lead">
-            Восстанавливаем осевую и радиальную геометрию дисков на гидравлическом стенде без кувалды и перегрева сплава. Контролируем биение по индикатору часового типа, варим трещины в чистом аргоне и собираем колёса с динамометрической затяжкой.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#catalog" class="btn btn-primary">
-              <span>Каталог работ и допусков</span>
-              <span class="mono btn-badge">08</span>
-            </a>
-            <a href="#anatomy" class="btn btn-secondary">
-              <span>Чертёж контроля колеса</span>
-            </a>
-          </div>
-
-          <div class="hero-direct-bar">
-            <div class="direct-item">
-              <span class="direct-label mono">ПРЯМАЯ СВЯЗЬ С МАСТЕРОМ</span>
-              <div class="direct-phones">
-                <a href="tel:+79124757767" class="mono direct-link">+7 (912) 475-77-67</a>
-                <span class="direct-divider">·</span>
-                <a href="tel:+79634668811" class="mono direct-link">+7 (963) 466-88-11</a>
+            <div class="hero-editorial-info">
+              <div class="hero-info-grid">
+                <div class="hero-info-col">
+                  <h3>Инструментальный контроль 0.01 мм</h3>
+                  <p>
+                    Ставим диск на конусный вал и замеряем биение индикатором ИЧ-10 до и после правки — вы видите реальный выход в допуск ≤ 0.30 мм прямо у станка.
+                  </p>
+                </div>
+                <div class="hero-info-col">
+                  <h3>Без кувалды и потери закалки T6</h3>
+                  <p>
+                    Правка профильной гидравликой под радиус полки с контролем пирометром до 180 °C сохраняет усталостную прочность сплавов AlSi7Mg и ковки 6061.
+                  </p>
+                </div>
               </div>
             </div>
-            <div class="direct-item">
-              <span class="direct-label mono">ОЦЕНКА ТРЕЩИН И ЗАМЯТИЙ ПО ФОТО</span>
-              <a href="https://vk.com/litiye_diski" target="_blank" rel="noopener noreferrer" class="mono direct-link direct-vk">
-                vk.com/litiye_diski ↗
-              </a>
-            </div>
+          </div>
+
+          <div class="hero-bottom-meta">
+            <span>Автоквартал Южный, Проектируемый проезд, 14, бокс 3</span>
+            <a href="tel:+79000004812" class="mono" style="color:var(--text-dark); font-weight:700;">+7 (900) 000-48-12</a>
           </div>
         </div>
 
-        <!-- Правый инженерный модуль телеметрии стенда -->
-        <aside class="telemetry-deck" aria-label="Метрологические параметры мастерской">
-          <div class="deck-header">
-            <div class="deck-title-group">
-              <span class="deck-led" aria-hidden="true"></span>
-              <span class="mono deck-code">СТЕНД ГЕОМЕТРИИ · КОНТРОЛЬ БИЕНИЯ</span>
-            </div>
-            <span class="mono deck-live-readout" id="heroVectorReadout">ΔR 0.08 мм · 000°</span>
+        <div class="hero-photo-stage" id="heroPhotoStage">
+          <img id="heroMainImg" src="img/real/wheel-porsche.jpg" alt="Многоспицевый легкосплавный диск крупным планом" class="hero-main-img" />
+
+          <div class="hero-photo-label" id="heroPhotoCaption">
+            ГИДРАВЛИЧЕСКАЯ ПРАВКА · ИЧ-10 (0.01 ММ)
           </div>
 
-          <div class="deck-dial-wrap">
-            <svg class="deck-dial-svg" viewBox="0 0 360 196" fill="none" aria-hidden="true">
-              <!-- Сетка осциллографа/лимба -->
-              <line x1="16" y1="98" x2="344" y2="98" stroke="rgba(142,164,184,0.14)" stroke-width="1" />
-              <line x1="112" y1="14" x2="112" y2="182" stroke="rgba(142,164,184,0.14)" stroke-width="1" />
-
-              <!-- Концентрический лимб колеса -->
-              <circle cx="112" cy="98" r="74" stroke="rgba(243,245,247,0.16)" stroke-width="1.2" />
-              <circle cx="112" cy="98" r="56" stroke="rgba(142,164,184,0.28)" stroke-width="1" stroke-dasharray="3 3" />
-              <circle cx="112" cy="98" r="36" stroke="rgba(200,130,75,0.35)" stroke-width="1" />
-              <circle cx="112" cy="98" r="14" stroke="#8EA4B8" stroke-width="1.2" />
-
-              <!-- Спицы эталонного ротора -->
-              <g stroke="rgba(243,245,247,0.12)" stroke-width="1">
-                <line x1="112" y1="24" x2="112" y2="172" />
-                <line x1="38" y1="98" x2="186" y2="98" />
-                <line x1="60" y1="46" x2="164" y2="150" />
-                <line x1="164" y1="46" x2="60" y2="150" />
-              </g>
-
-              <!-- Сектор допуска -->
-              <path d="M 112 24 A 74 74 0 0 1 178 65" stroke="#C8824B" stroke-width="2.4" stroke-linecap="round" />
-              <!-- Живой вектор отклика за курсором -->
-              <g id="dialNeedleGroup" transform="translate(112, 98)">
-                <line x1="0" y1="0" x2="58" y2="-32" stroke="#F3F5F7" stroke-width="1.5" id="dialVectorLine" />
-                <circle cx="58" cy="-32" r="3.5" fill="#C8824B" id="dialVectorTip" />
-                <circle cx="0" cy="0" r="3.5" fill="#F3F5F7" />
-              </g>
-
-              <!-- Правая часть: диаграмма гашения радиального биения -->
-              <rect x="208" y="24" width="136" height="148" rx="6" fill="rgba(14,16,19,0.65)" stroke="rgba(243,245,247,0.08)" />
-              <text x="218" y="42" fill="#9AA6B2" font-family="JetBrains Mono, monospace" font-size="9.5">ДО ПРАВКИ: 2.40 ММ</text>
-              <path d="M218 66 Q235 44 252 66 T286 66 T320 66 T334 66" stroke="rgba(200,130,75,0.65)" stroke-width="1.4" fill="none" />
-
-              <line x1="218" y1="98" x2="334" y2="98" stroke="rgba(243,245,247,0.08)" stroke-dasharray="2 2" />
-
-              <text x="218" y="118" fill="#8EA4B8" font-family="JetBrains Mono, monospace" font-size="9.5">ПОСЛЕ СТЕНДА: ≤0.25 ММ</text>
-              <path d="M218 140 Q247 137 276 140 T334 140" stroke="#8EA4B8" stroke-width="1.8" fill="none" id="runoutWaveAfter" />
-              <text x="218" y="161" fill="#67727E" font-family="JetBrains Mono, monospace" font-size="8.5">ИЧ-10 · ШАГ 0.01 ММ</text>
+          <button type="button" class="hero-nav-arrow hero-nav-prev" id="heroPrevBtn" aria-label="Предыдущее фото">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
             </svg>
-          </div>
-
-          <div class="spec-matrix">
-            <div class="spec-cell">
-              <span class="spec-value mono accent-ice">≤ 0.3 мм</span>
-              <span class="spec-label">Допуск осевого и радиального биения полки</span>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-value mono accent-copper">TIG 99.99% Ar</span>
-              <span class="spec-label">Сварка AC/DC с присадками AlSi5 / AlMg5</span>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-value mono">R13 — R23</span>
-              <span class="spec-label">Диапазон легковых, SUV и мотоциклетных колёс</span>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-value mono">110–140 Н·м</span>
-              <span class="spec-label">Финишная затяжка динамометрическим ключом</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- СЕКЦИЯ 01: Интерактивный каталог работ и технологий (8 позиций) -->
-    <section class="section reveal" id="catalog">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-index mono">01 // ТЕХНОЛОГИЧЕСКИЙ КАТАЛОГ</div>
-            <h2 class="section-title">Работы, допуски и инженерные протоколы</h2>
-          </div>
-          <p class="section-desc">
-            Каждая позиция содержит честный ориентир стоимости и подробную технологическую карту. Нажмите на карточку, чтобы открыть пошаговый разбор оборудования, режимов и влияния на ресурс подвески.
-          </p>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Фильтр категорий работ">
-          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
-            <span>Все работы</span>
-            <span class="mono filter-count">08</span>
           </button>
-          <button type="button" class="filter-btn" data-filter="Геометрия дисков" role="tab" aria-selected="false">
-            <span>Геометрия дисков</span>
-            <span class="mono filter-count">03</span>
+          <button type="button" class="hero-nav-arrow hero-nav-next" id="heroNextBtn" aria-label="Следующее фото">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
           </button>
-          <button type="button" class="filter-btn" data-filter="Сварка в аргоне" role="tab" aria-selected="false">
-            <span>Сварка в аргоне</span>
-            <span class="mono filter-count">01</span>
-          </button>
-          <button type="button" class="filter-btn" data-filter="Шиномонтаж и баланс" role="tab" aria-selected="false">
-            <span>Шиномонтаж и баланс</span>
-            <span class="mono filter-count">03</span>
-          </button>
-          <button type="button" class="filter-btn" data-filter="Ремонт шин" role="tab" aria-selected="false">
-            <span>Ремонт шин</span>
-            <span class="mono filter-count">01</span>
-          </button>
-        </div>
 
-        <div class="catalog-grid" id="catalogGrid" aria-live="polite">
-          <!-- Генерируется модулем app.js из массива 8 инженерных позиций -->
-        </div>
-      </div>
-    </section>
-
-    <!-- СЕКЦИЯ 02: Интерактивная анатомия колеса и контроля геометрии (5 Hotspots) -->
-    <section class="section section-bordered reveal" id="anatomy">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-index mono">02 // ИНТЕРАКТИВНЫЙ ЧЕРТЁЖ УЗЛОВ</div>
-            <h2 class="section-title">Анатомия колеса и зоны метрологического контроля</h2>
-          </div>
-          <p class="section-desc">
-            Выберите одну из пяти критических зон на чертеже колеса или в списке справа, чтобы посмотреть физику повреждения, метод дефектовки и технологию восстановления узла.
-          </p>
-        </div>
-
-        <div class="anatomy-layout">
-          <!-- Левая часть: Прецизионный SVG-чертёж (Вид спереди + Профиль обода в разрезе) -->
-          <div class="blueprint-card">
-            <div class="blueprint-topbar mono">
-              <span>ЧЕРТЁЖ КЛ-43/1 · ФРОНТАЛЬНАЯ ПРОЕКЦИЯ + РАЗРЕЗ ОБОДА A–A</span>
-              <span id="blueprintActiveTag" class="accent-copper">УЗЕЛ 01 АКТИВЕН</span>
-            </div>
-
-            <div class="blueprint-stage">
-              <svg class="wheel-blueprint-svg" viewBox="0 0 760 470" fill="none" role="img" aria-label="Инженерный чертёж литого колеса в сборе с шиной и разрезом обода">
-                <defs>
-                  <pattern id="mmGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(142,164,184,0.07)" stroke-width="1" />
-                  </pattern>
-                  <radialGradient id="copperGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#C8824B" stop-opacity="0.34" />
-                    <stop offset="100%" stop-color="#C8824B" stop-opacity="0" />
-                  </radialGradient>
-                  <radialGradient id="iceGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#8EA4B8" stop-opacity="0.32" />
-                    <stop offset="100%" stop-color="#8EA4B8" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-
-                <!-- Миллиметровая подложка -->
-                <rect x="0" y="0" width="760" height="470" fill="url(#mmGrid)" />
-
-                <!-- Осевые линии проекции -->
-                <line x1="235" y1="22" x2="235" y2="448" stroke="rgba(142,164,184,0.18)" stroke-dasharray="6 4" />
-                <line x1="22" y1="235" x2="448" y2="235" stroke="rgba(142,164,184,0.18)" stroke-dasharray="6 4" />
-                <line x1="476" y1="26" x2="476" y2="444" stroke="rgba(243,245,247,0.08)" />
-
-                <!-- ================= ЛЕВАЯ ПРОЕКЦИЯ: КОЛЕСО СПЕРЕДИ (cx=235, cy=235) ================= -->
-                <!-- Шина (внешний контур и плечевая зона) -->
-                <circle cx="235" cy="235" r="192" fill="rgba(14,16,19,0.75)" stroke="rgba(243,245,247,0.26)" stroke-width="2" />
-                <circle cx="235" cy="235" r="176" stroke="rgba(154,166,178,0.22)" stroke-width="1" stroke-dasharray="8 4" />
-                <!-- Боковина шины -->
-                <circle cx="235" cy="235" r="146" fill="#13161B" stroke="rgba(243,245,247,0.32)" stroke-width="2" />
-
-                <!-- Внешняя кромка борта диска -->
-                <circle cx="235" cy="235" r="139" stroke="rgba(142,164,184,0.45)" stroke-width="1.4" />
-                <!-- Внутренняя полка (бочка диска) -->
-                <circle cx="235" cy="235" r="122" fill="#0E1013" stroke="rgba(142,164,184,0.25)" stroke-width="1.2" stroke-dasharray="4 3" />
-                <!-- Тормозной ротор на заднем плане -->
-                <circle cx="235" cy="235" r="98" fill="rgba(22,25,31,0.7)" stroke="rgba(154,166,178,0.16)" stroke-width="1" />
-
-                <!-- 5 сдвоенных спиц литого диска -->
-                <g stroke="rgba(243,245,247,0.42)" stroke-width="1.4" fill="rgba(29,33,41,0.88)">
-                  <path d="M223 196 L212 102 L226 98 L232 194 Z" />
-                  <path d="M247 196 L258 102 L244 98 L238 194 Z" />
-                  <g transform="rotate(72 235 235)">
-                    <path d="M223 196 L212 102 L226 98 L232 194 Z" />
-                    <path d="M247 196 L258 102 L244 98 L238 194 Z" />
-                  </g>
-                  <g transform="rotate(144 235 235)">
-                    <path d="M223 196 L212 102 L226 98 L232 194 Z" />
-                    <path d="M247 196 L258 102 L244 98 L238 194 Z" />
-                  </g>
-                  <g transform="rotate(216 235 235)">
-                    <path d="M223 196 L212 102 L226 98 L238 194 Z" />
-                    <path d="M247 196 L258 102 L244 98 L238 194 Z" />
-                  </g>
-                  <g transform="rotate(288 235 235)">
-                    <path d="M223 196 L212 102 L226 98 L232 194 Z" />
-                    <path d="M247 196 L258 102 L244 98 L238 194 Z" />
-                  </g>
+          <div class="cutout-tr">
+            <svg class="fillet-tr-left" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M0 0H28V28C28 12.536 15.464 0 0 0Z" fill="#FFFFFF" />
+            </svg>
+            <svg class="fillet-tr-bottom" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M0 0H28V28C28 12.536 15.464 0 0 0Z" fill="#FFFFFF" />
+            </svg>
+            <button type="button" class="search-circle-btn" data-open-catalog aria-label="Быстрое меню разделов">
+              <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.4" />
+                <circle cx="24" cy="24" r="17.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7" />
+                <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                  <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" />
+                  <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(72 24 24)" />
+                  <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(144 24 24)" />
+                  <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(216 24 24)" />
+                  <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(288 24 24)" />
                 </g>
-
-                <!-- Ступичная часть и ЦО + 5 крепёжных колодцев -->
-                <circle cx="235" cy="235" r="44" fill="#16191F" stroke="rgba(243,245,247,0.45)" stroke-width="1.6" />
-                <circle cx="235" cy="235" r="20" fill="#0E1013" stroke="#8EA4B8" stroke-width="1.6" />
-                <g fill="#0E1013" stroke="rgba(243,245,247,0.5)" stroke-width="1.3">
-                  <circle cx="235" cy="204" r="5" />
-                  <circle cx="264" cy="225" r="5" />
-                  <circle cx="253" cy="260" r="5" />
-                  <circle cx="217" cy="260" r="5" />
-                  <circle cx="206" cy="225" r="5" />
+                <circle cx="24" cy="24" r="6.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" />
+                <g fill="currentColor">
+                  <circle cx="24" cy="20.2" r="0.95" />
+                  <circle cx="24" cy="20.2" r="0.95" transform="rotate(72 24 24)" />
+                  <circle cx="24" cy="20.2" r="0.95" transform="rotate(144 24 24)" />
+                  <circle cx="24" cy="20.2" r="0.95" transform="rotate(216 24 24)" />
+                  <circle cx="24" cy="20.2" r="0.95" transform="rotate(288 24 24)" />
                 </g>
-
-                <!-- ================= ПРАВАЯ ПРОЕКЦИЯ: РАЗРЕЗ ОБОДА И ШИНЫ A-A ================= -->
-                <text x="500" y="44" fill="#9AA6B2" font-family="JetBrains Mono, monospace" font-size="10.5">ПРОФИЛЬ В РАЗРЕЗЕ A–A</text>
-                <text x="500" y="60" fill="#67727E" font-family="JetBrains Mono, monospace" font-size="9.5">ПОЛКА · БОРТ · КОРД · ПЛОСКОСТИ P1/P2</text>
-
-                <!-- Контур шины в разрезе (верхняя половина сечения) -->
-                <path d="M524 226 C512 184 514 128 536 102 C565 88 665 88 694 102 C716 128 718 184 706 226"
-                      stroke="rgba(243,245,247,0.34)" stroke-width="8" stroke-linecap="round" fill="none" />
-                <!-- Внутренний корд шины -->
-                <path d="M529 224 C519 184 521 133 541 109 C568 97 662 97 689 109 C709 133 711 184 701 224"
-                      stroke="rgba(142,164,184,0.32)" stroke-width="1.4" stroke-dasharray="4 3" fill="none" />
-
-                <!-- Металлический профиль обода и спицы в разрезе -->
-                <!-- Левая закраина (внешний борт) -> хампы -> бочка -> правая закраина (внутренняя полка) -->
-                <path d="M518 214 L518 238 L544 244 L565 256 L662 256 L694 242 L712 236 L712 214"
-                      stroke="rgba(243,245,247,0.68)" stroke-width="4.5" stroke-linejoin="round" fill="none" />
-                <!-- Спица вниз к ступице ЦО -->
-                <path d="M534 242 L542 384 L578 384 L562 256"
-                      fill="rgba(29,33,41,0.9)" stroke="rgba(243,245,247,0.45)" stroke-width="1.6" />
-                <!-- Посадочная плоскость ступицы -->
-                <line x1="522" y1="398" x2="714" y2="398" stroke="rgba(142,164,184,0.28)" stroke-dasharray="5 4" />
-                <text x="588" y="391" fill="#67727E" font-family="JetBrains Mono, monospace" font-size="9.5">ОСЬ СТУПИЦЫ · ЦО</text>
-
-                <!-- Подписи плоскостей на разрезе -->
-                <text x="640" y="284" fill="#9AA6B2" font-family="JetBrains Mono, monospace" font-size="9">ВНУТР. ПОЛКА</text>
-                <text x="502" y="204" fill="#9AA6B2" font-family="JetBrains Mono, monospace" font-size="9">БОРТ TIG</text>
-                <text x="680" y="160" fill="#9AA6B2" font-family="JetBrains Mono, monospace" font-size="9">КОРД</text>
-
-                <!-- ================= ПОДСВЕЧИВАЕМЫЕ ЗОНЫ УЗЛОВ (01..05) ================= -->
-                <!-- ЗОНА 01: Внутренняя полка обода — зона радиального удара -->
-                <g class="bp-zone is-active" data-zone="1">
-                  <circle cx="235" cy="235" r="122" stroke="#C8824B" stroke-width="3" stroke-dasharray="10 5" />
-                  <path d="M628 256 L694 242 L712 236 L712 214" stroke="#C8824B" stroke-width="6.5" stroke-linecap="round" />
-                  <circle cx="696" cy="240" r="28" fill="url(#copperGlow)" />
-                  <!-- Вектор гидравлической правки -->
-                  <path d="M686 306 L686 264" stroke="#C8824B" stroke-width="1.8" />
-                  <polygon points="686,260 681,269 691,269" fill="#C8824B" />
-                </g>
-
-                <!-- ЗОНА 02: Спицы и ступичное ЦО — контроль осевого биения ≤ 0.3 мм -->
-                <g class="bp-zone" data-zone="2">
-                  <circle cx="235" cy="235" r="44" stroke="#8EA4B8" stroke-width="3" />
-                  <circle cx="235" cy="235" r="20" stroke="#C8824B" stroke-width="2.6" />
-                  <circle cx="235" cy="235" r="56" fill="url(#iceGlow)" />
-                  <path d="M534 242 L542 384 L578 384 L562 256" stroke="#8EA4B8" stroke-width="2.8" fill="rgba(142,164,184,0.18)" />
-                </g>
-
-                <!-- ЗОНА 03: Кромка борта — зона TIG-наплавки в среде аргона -->
-                <g class="bp-zone" data-zone="3">
-                  <path d="M 118 158 A 140 140 0 0 1 205 98" stroke="#C8824B" stroke-width="5" stroke-linecap="round" />
-                  <circle cx="154" cy="122" r="30" fill="url(#copperGlow)" />
-                  <path d="M518 210 L518 240 L544 244" stroke="#C8824B" stroke-width="6.5" stroke-linecap="round" />
-                  <circle cx="522" cy="224" r="26" fill="url(#copperGlow)" />
-                </g>
-
-                <!-- ЗОНА 04: Боковина шины — армирование корда и горячая вулканизация -->
-                <g class="bp-zone" data-zone="4">
-                  <path d="M 366 154 A 168 168 0 0 1 398 268" stroke="#C8824B" stroke-width="8" stroke-linecap="round" />
-                  <circle cx="392" cy="208" r="32" fill="url(#copperGlow)" />
-                  <path d="M694 114 C714 138 716 184 705 220" stroke="#C8824B" stroke-width="7.5" stroke-linecap="round" />
-                  <rect x="692" y="148" width="10" height="38" rx="3" fill="#8EA4B8" />
-                </g>
-
-                <!-- ЗОНА 05: Плоскости дисбаланса — скрытые адгезивные грузы -->
-                <g class="bp-zone" data-zone="5">
-                  <circle cx="235" cy="235" r="112" stroke="#8EA4B8" stroke-width="2.4" stroke-dasharray="6 6" />
-                  <rect x="196" y="338" width="24" height="8" rx="2" fill="#C8824B" />
-                  <rect x="250" y="338" width="24" height="8" rx="2" fill="#8EA4B8" />
-                  <!-- Плоскости P1 и P2 за спицей на разрезе -->
-                  <rect x="572" y="260" width="22" height="8" rx="2" fill="#C8824B" />
-                  <rect x="646" y="260" width="22" height="8" rx="2" fill="#8EA4B8" />
-                  <line x1="583" y1="268" x2="583" y2="332" stroke="#C8824B" stroke-dasharray="3 3" />
-                  <line x1="657" y1="268" x2="657" y2="332" stroke="#8EA4B8" stroke-dasharray="3 3" />
-                  <text x="574" y="346" fill="#C8824B" font-family="JetBrains Mono, monospace" font-size="9.5">P1</text>
-                  <text x="648" y="346" fill="#8EA4B8" font-family="JetBrains Mono, monospace" font-size="9.5">P2</text>
-                </g>
-
-                <!-- ================= КЛИКАБЕЛЬНЫЕ ТОЧКИ-УЗЛЫ (HOTSPOT PINS 01..05) ================= -->
-                <g class="bp-pin is-active" data-hotspot="1" role="button" tabindex="0" aria-label="Узел 01: Внутренняя полка обода">
-                  <circle cx="322" cy="148" r="18" class="pin-halo" />
-                  <circle cx="322" cy="148" r="12" class="pin-core" />
-                  <text x="322" y="152" text-anchor="middle" class="pin-label">01</text>
-                </g>
-
-                <g class="bp-pin" data-hotspot="2" role="button" tabindex="0" aria-label="Узел 02: Спицы и ступичное ЦО">
-                  <circle cx="235" cy="235" r="18" class="pin-halo" />
-                  <circle cx="235" cy="235" r="12" class="pin-core" />
-                  <text x="235" y="239" text-anchor="middle" class="pin-label">02</text>
-                </g>
-
-                <g class="bp-pin" data-hotspot="3" role="button" tabindex="0" aria-label="Узел 03: Кромка борта TIG">
-                  <circle cx="154" cy="122" r="18" class="pin-halo" />
-                  <circle cx="154" cy="122" r="12" class="pin-core" />
-                  <text x="154" y="126" text-anchor="middle" class="pin-label">03</text>
-                </g>
-
-                <g class="bp-pin" data-hotspot="4" role="button" tabindex="0" aria-label="Узел 04: Боковина шины и корд">
-                  <circle cx="392" cy="208" r="18" class="pin-halo" />
-                  <circle cx="392" cy="208" r="12" class="pin-core" />
-                  <text x="392" y="212" text-anchor="middle" class="pin-label">04</text>
-                </g>
-
-                <g class="bp-pin" data-hotspot="5" role="button" tabindex="0" aria-label="Узел 05: Плоскости дисбаланса">
-                  <circle cx="235" cy="346" r="18" class="pin-halo" />
-                  <circle cx="235" cy="346" r="12" class="pin-core" />
-                  <text x="235" y="350" text-anchor="middle" class="pin-label">05</text>
-                </g>
+                <circle cx="24" cy="24" r="1.8" fill="currentColor" />
               </svg>
-            </div>
-
-            <div class="blueprint-footer mono">
-              <span>ИНДИКАЦИЯ: ИЧ-10 (0.01 ММ)</span>
-              <span>СПЛАВЫ: AlSi7Mg / AlMg5 / СТАЛЬ</span>
-              <span>СТЕНД: ГИДРАВЛИКА + TIG AC/DC</span>
-            </div>
+            </button>
+            <div class="cutout-tr-caption">12 УСЛУГ</div>
           </div>
 
-          <!-- Правая часть: Переключатель 5 узлов + Инженерная телеметрия активного узла -->
-          <div class="anatomy-controls">
-            <div class="hotspot-list" id="hotspotList" role="tablist" aria-label="Узлы контроля колеса">
-              <button type="button" class="hotspot-item is-active" data-hotspot="1" role="tab" aria-selected="true">
-                <span class="mono hotspot-num">01</span>
-                <span class="hotspot-text">Внутренняя полка обода — зона радиального удара</span>
-              </button>
-              <button type="button" class="hotspot-item" data-hotspot="2" role="tab" aria-selected="false">
-                <span class="mono hotspot-num">02</span>
-                <span class="hotspot-text">Спицы и ступичное ЦО — контроль осевого биения ≤ 0.3 мм</span>
-              </button>
-              <button type="button" class="hotspot-item" data-hotspot="3" role="tab" aria-selected="false">
-                <span class="mono hotspot-num">03</span>
-                <span class="hotspot-text">Кромка борта — зона TIG-наплавки в среде аргона</span>
-              </button>
-              <button type="button" class="hotspot-item" data-hotspot="4" role="tab" aria-selected="false">
-                <span class="mono hotspot-num">04</span>
-                <span class="hotspot-text">Боковина шины — армирование корда и горячая вулканизация</span>
-              </button>
-              <button type="button" class="hotspot-item" data-hotspot="5" role="tab" aria-selected="false">
-                <span class="mono hotspot-num">05</span>
-                <span class="hotspot-text">Плоскости дисбаланса — распределение скрытых адгезивных грузов</span>
-              </button>
-            </div>
+          <div class="hero-progress-wrap" id="heroProgressWrap" aria-label="Переключатель слайдов"></div>
+        </div>
+      </div>
+    </section>
 
-            <!-- Карточка телеметрии выбранного узла -->
-            <div class="telemetry-panel" id="hotspotDetailPanel" aria-live="polite">
-              <div class="telemetry-panel-head">
-                <span class="mono telemetry-node-code" id="hsCode">УЗЕЛ 01 // РАДИАЛЬНЫЙ ПРОФИЛЬ</span>
-                <span class="mono telemetry-tolerance" id="hsTolerance">ДОПУСК ≤ 0.30 ММ</span>
-              </div>
-              <h3 class="telemetry-node-title" id="hsTitle">Внутренняя полка обода — зона радиального удара</h3>
-              <p class="telemetry-node-desc" id="hsDesc">
-                При попадании колеса в острую кромку ямы основной импульс принимает внутренняя консоль диска (дальняя от спиц). Образуется локальное замятие («полка»), вызывающее вертикальную вибрацию кузова на скорости 80–120 км/ч и ускоренный износ ступичного подшипника.
+    <!-- ПЛАВНЫЙ СКРОЛЛ-ПЕРЕХОД: СПОРТКАР В ПРОФИЛЬ ПРОЕЗЖАЕТ СЛЕВА НАПРАВО -->
+    <section class="car-drive-section" aria-label="Спорткар в профиль — плавный переход при прокрутке">
+      <div class="car-drive-stage" id="carDriveStage">
+        <div class="car-drive-lane">
+          <div class="car-drive-vehicle" id="carDriveVehicle">
+            <img src="img/real/scroll-car-profile.png" alt="Серебристый спорткар на легкосплавных дисках в профиль" class="car-drive-img" />
+          </div>
+          <div class="car-road-line">
+            <div class="car-road-progress" id="carRoadProgress"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- ХАБ НАПРАВЛЕНИЙ И ВЕТОК МАСТЕРСКОЙ -->
+      <section class="section" id="branches" style="padding-top:22px;">
+        <div class="container">
+          <div class="bento-surface">
+            <div class="section-head">
+              <h2 class="section-title">Направления студии</h2>
+              <a href="catalog.html" class="btn-white-outline magnetic-btn">Все 12 услуг и прайс →</a>
+            </div>
+            <div class="branches-grid" id="branchesHubGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ИНТЕРАКТИВНАЯ АНАТОМИЯ ПО РЕАЛЬНОМУ ФОТО ЛИТОГО ДИСКА -->
+      <section class="section" id="anatomy">
+        <div class="container">
+          <div class="bento-surface">
+            <div class="section-head">
+              <h2 class="section-title">Анатомия диска и зоны контроля</h2>
+              <p class="section-desc">
+                Нажмите на любую контрольную точку на реальном литом диске или выберите узел справа, чтобы разобрать физику повреждения и технологию ремонта.
               </p>
-              <div class="telemetry-metrics" id="hsMetrics">
-                <div class="tm-item">
-                  <span class="mono tm-label">ДЕФЕКТОВКА</span>
-                  <span class="tm-val">Индикатор часового типа на валу</span>
+            </div>
+
+            <div class="anatomy-grid">
+              <div class="wheel-stage" data-reveal>
+                <div class="wheel-photo-wrap">
+                  <img src="img/real/wheel-mercedes.jpg" alt="Интерактивные зоны контроля реального литого диска" class="wheel-photo-img" />
+
+                  <button type="button" class="wheel-pin is-active" data-zone="1" style="left: 61%; top: 43%;" aria-label="Узел 01: Внутренняя полка обода"><span>01</span></button>
+                  <button type="button" class="wheel-pin" data-zone="2" style="left: 50%; top: 53%;" aria-label="Узел 02: Спицы и ступичное ЦО"><span>02</span></button>
+                  <button type="button" class="wheel-pin" data-zone="3" style="left: 34%; top: 34%;" aria-label="Узел 03: Кромка борта TIG"><span>03</span></button>
+                  <button type="button" class="wheel-pin" data-zone="4" style="left: 69%; top: 30%;" aria-label="Узел 04: Боковина шины и корд"><span>04</span></button>
+                  <button type="button" class="wheel-pin" data-zone="5" style="left: 46%; top: 69%;" aria-label="Узел 05: Плоскости балансировки"><span>05</span></button>
                 </div>
-                <div class="tm-item">
-                  <span class="mono tm-label">ТЕХНОЛОГИЯ</span>
-                  <span class="tm-val">Дозированная гидравлика с рихтовочной оснасткой</span>
+              </div>
+
+              <div class="anatomy-right" data-reveal>
+                <div class="zone-list" role="tablist" aria-label="Выбор зоны диска">
+                  <button type="button" class="zone-btn is-active" data-zone="1">
+                    <span class="zone-num">01</span>
+                    <span class="zone-label">Внутренняя полка обода — зона радиального удара</span>
+                  </button>
+                  <button type="button" class="zone-btn" data-zone="2">
+                    <span class="zone-num">02</span>
+                    <span class="zone-label">Спицы и ступичное ЦО — контроль осевого биения ≤ 0.3 мм</span>
+                  </button>
+                  <button type="button" class="zone-btn" data-zone="3">
+                    <span class="zone-num">03</span>
+                    <span class="zone-label">Кромка борта — зона TIG-наплавки в среде аргона</span>
+                  </button>
+                  <button type="button" class="zone-btn" data-zone="4">
+                    <span class="zone-num">04</span>
+                    <span class="zone-label">Боковина шины — армирование корда и вулканизация</span>
+                  </button>
+                  <button type="button" class="zone-btn" data-zone="5">
+                    <span class="zone-num">05</span>
+                    <span class="zone-label">Плоскости дисбаланса — скрытые адгезивные грузы</span>
+                  </button>
+                </div>
+
+                <div class="telemetry-card" aria-live="polite">
+                  <h3 class="telemetry-title" id="hsTitle">Внутренняя полка обода — зона радиального удара</h3>
+                  <p class="telemetry-desc" id="hsDesc"></p>
+                  <p style="font-size:0.84rem; color:var(--text-muted);">
+                    <strong>Дефектовка:</strong> <span id="hsDefect"></span><br>
+                    <strong>Технология:</strong> <span id="hsTech"></span>
+                  </p>
+                  <a href="project.html?id=alloy-straightening" class="btn-black magnetic-btn" id="hsLink" style="width:100%;">
+                    <span>Открыть тарифы и регламент</span>
+                    <span>→</span>
+                  </a>
                 </div>
               </div>
-              <button type="button" class="btn btn-outline-copper telemetry-open-btn" id="hsOpenProtocolBtn" data-service-id="alloy-straightening">
-                <span>Открыть инженерный протокол операции</span>
-                <span class="mono">→</span>
-              </button>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- СЕКЦИЯ 03: Стандарты производства и металлургии -->
-    <section class="section section-bordered reveal" id="standards">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-index mono">03 // ИНЖЕНЕРНЫЙ СТАНДАРТ</div>
-            <h2 class="section-title">Точная механика вместо ударного ремонта</h2>
-          </div>
-          <p class="section-desc">
-            Литые и кованые диски работают при высоких знакопеременных нагрузках. Наша задача — вернуть заводскую соосность обода без потери жёсткости алюминиевого сплава.
-          </p>
-        </div>
-
-        <div class="standards-grid">
-          <article class="standard-card">
-            <div class="standard-top mono">
-              <span class="standard-idx">СТ-01</span>
-              <span>МЕТАЛЛУРГИЯ AlSi7Mg</span>
-            </div>
-            <h3 class="standard-title">Никакой кувалды и открытого перегрева горелкой</h3>
-            <p class="standard-body">
-              Ударная правка создаёт скрытые микротрещины в основании полки, а бесконтрольный нагрев резаком снимает закалку T6 — диск становится пластичным и мнётся на первой же неровности. Работаем направленной гидравликой со строгим контролем температуры.
-            </p>
-          </article>
-
-          <article class="standard-card">
-            <div class="standard-top mono">
-              <span class="standard-idx">СТ-02</span>
-              <span>ЧИСТОТА ШВА TIG AC</span>
-            </div>
-            <h3 class="standard-title">Полный провар корня трещины, а не косметика</h3>
-            <p class="standard-body">
-              Перед сваркой конец трещины обязательно засверливается для снятия концентрации напряжений, выполняется V-образная разделка с двух сторон и провар в аргоне 99.99% с последующей проточкой посадочного места под борт шины.
-            </p>
-          </article>
-
-          <article class="standard-card">
-            <div class="standard-top mono">
-              <span class="standard-idx">СТ-03</span>
-              <span>ЧИСТАЯ ПОСАДКА НА СТУПИЦУ</span>
-            </div>
-            <h3 class="standard-title">Деликатный борт RunFlat и тарированный ключ</h3>
-            <p class="standard-body">
-              Жёсткие низкопрофильные шины демонтируются с «третьей рукой» и полимерными накладками без задиров лака. При установке очищаем привалочную плоскость ступицы и протягиваем болты динамометрическим ключом 110–140 Н·м.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- СЕКЦИЯ 04: Локация, контакты и инженерная схема проезда -->
-    <section class="section section-bordered reveal" id="contacts">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-index mono">04 // ЛОКАЦИЯ И СВЯЗЬ</div>
-            <h2 class="section-title">Мастерская в Челябинске — ул. Артиллерийская, 43/1</h2>
-          </div>
-          <p class="section-desc">
-            Удобный заезд с улицы Артиллерийской со стороны проспекта Победы и улицы Первой Пятилетки. Приезжайте на диагностику геометрии на стенде или отправьте фото повреждения в ВК.
-          </p>
-        </div>
-
-        <div class="contacts-grid">
-          <!-- Карточка контактов и реквизитов точки -->
-          <div class="contact-sheet">
-            <div class="contact-block">
-              <span class="mono contact-label">ТОЧНЫЙ АДРЕС БОКСА</span>
-              <div class="contact-main-value">г. Челябинск, Артиллерийская улица, 43/1</div>
-              <div class="contact-coords-row">
-                <span class="mono coords-text" id="coordsValue">55.1725° N, 61.4259° E</span>
-                <button type="button" class="copy-btn mono" id="copyAddressBtn" aria-label="Скопировать адрес">
-                  Скопировать адрес
-                </button>
-              </div>
-            </div>
-
-            <div class="contact-row-two">
-              <div class="contact-block">
-                <span class="mono contact-label">РЕЖИМ РАБОТЫ</span>
-                <div class="contact-value">Ежедневно 09:00–20:00</div>
-                <div class="contact-sub">Без перерывов и выходных</div>
-              </div>
-
-              <div class="contact-block">
-                <span class="mono contact-label">ПРОФИЛЬ</span>
-                <div class="contact-value">R13–R23 · Авто и Мото</div>
-                <div class="contact-sub">Правка · TIG Аргон · Вулканизация</div>
-              </div>
-            </div>
-
-            <div class="contact-block">
-              <span class="mono contact-label">ТЕЛЕФОНЫ МАСТЕРСКОЙ</span>
-              <div class="phones-stack">
-                <a href="tel:+79124757767" class="phone-card mono">
-                  <span>+7 (912) 475-77-67</span>
-                  <span class="phone-tag">Основной · Бокс</span>
-                </a>
-                <a href="tel:+79634668811" class="phone-card mono">
-                  <span>+7 (963) 466-88-11</span>
-                  <span class="phone-tag">Мастер участка дисков</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="contact-block">
-              <span class="mono contact-label">ФОТО ДИСКА ИЛИ ПОРЕЗА ДЛЯ ПРЕДВАРИТЕЛЬНОЙ ОЦЕНКИ</span>
-              <a href="https://vk.com/litiye_diski" target="_blank" rel="noopener noreferrer" class="vk-card">
+      <!-- СРАВНЕНИЕ «ПОСЛЕ КУВАЛДЫ / НАША ТЕХНОЛОГИЯ» + ВЫДЕЛЕННЫЙ КАЛЬКУЛЯТОР ТАРИФА -->
+      <section class="section" id="finder">
+        <div class="container">
+          <div class="bento-surface">
+            <div class="finder-grid">
+              <div class="dark-bento-card" data-reveal>
                 <div>
-                  <div class="vk-title">Сообщество ВК — Ремонт литых дисков</div>
-                  <div class="mono vk-url">vk.com/litiye_diski</div>
+                  <h2 class="section-title" style="color:#FFFFFF;">Почему диски не правят кувалдой</h2>
+                  <p style="margin-top:14px; color:rgba(255,255,255,0.74); font-size:0.94rem;">
+                    Алюминиевые сплавы AlSi7Mg после заводской термообработки T6 теряют прочность от ударов и хаотичного прогрева. Сравните результат кустарного ремонта и стендовой технологии.
+                  </p>
                 </div>
-                <span class="mono vk-arrow">Открыть ↗</span>
-              </a>
-            </div>
 
-            <div class="route-actions">
-              <a href="https://2gis.ru/chelyabinsk/search/%D0%90%D1%80%D1%82%D0%B8%D0%BB%D0%BB%D0%B5%D1%80%D0%B8%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%2043%2F1" target="_blank" rel="noopener noreferrer" class="btn btn-primary route-btn">
-                <span>Маршрут в 2ГИС</span>
-                <span class="mono">↗</span>
-              </a>
-              <a href="https://yandex.ru/maps/?pt=61.4259,55.1725&z=17&l=map" target="_blank" rel="noopener noreferrer" class="btn btn-secondary route-btn">
-                <span>Яндекс Карты</span>
-                <span class="mono">↗</span>
-              </a>
+                <div class="compare-grid">
+                  <article class="compare-card compare-bad">
+                    <div class="compare-media">
+                      <img src="img/real/wheel-damaged.jpg" alt="Повреждённая полка и сколы на кромке литого диска" loading="lazy" />
+                      <span class="compare-badge compare-badge-bad"><span class="dot-bad"></span>После кувалды и горелки</span>
+                    </div>
+                    <div class="compare-body">
+                      <h4>Ударная правка и перегрев</h4>
+                      <p>
+                        Кувалда оставляет микротрещины на внутренней полке, а открытое пламя выше 250 °C отпускает закалку T6 — мягкий обод снова гнётся на первой яме.
+                      </p>
+                    </div>
+                  </article>
+
+                  <article class="compare-card compare-good">
+                    <div class="compare-media">
+                      <img src="img/real/wheel-porsche.jpg" alt="Восстановленный литой диск с ровной геометрией и заводом" loading="lazy" />
+                      <span class="compare-badge compare-badge-good"><span class="dot-good"></span>Стендовая технология</span>
+                    </div>
+                    <div class="compare-body">
+                      <h4>Гидравлика, пирометр и TIG</h4>
+                      <p>
+                        Профильные гидронасадки под радиус полки, термоконтроль пирометром до 180 °C, аргон 99.99% и замер биения по ИЧ-10 до ≤ 0.30 мм.
+                      </p>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="dark-metrics-row">
+                  <div>
+                    <div class="dm-val">12+</div>
+                    <div class="dm-lbl">Лет профильного опыта</div>
+                  </div>
+                  <div>
+                    <div class="dm-val">0.01</div>
+                    <div class="dm-lbl">мм точность ИЧ-10</div>
+                  </div>
+                  <div>
+                    <div class="dm-val">98%</div>
+                    <div class="dm-lbl">Дисков без замены</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="finder-card" data-reveal>
+                <div>
+                  <div class="calc-header-bar">
+                    <span class="calc-tag mono">БЫСТРЫЙ РАСЧЁТ</span>
+                    <span class="calc-year-badge mono">ПРАЙС 2026</span>
+                  </div>
+                  <h2 class="section-title" style="font-size:2.1rem; margin-top:10px;">Калькулятор тарифа</h2>
+                  <p class="section-desc" style="font-size:0.9rem; margin-top:8px;">
+                    Выберите диаметр, операцию и приоритет — получите точный расчёт стоимости по нашему прайсу до заезда в бокс.
+                  </p>
+                </div>
+
+                <form id="repairFinderForm" style="display:flex; flex-direction:column; gap:16px;">
+                  <div class="field-group">
+                    <span class="field-label">Диаметр колеса</span>
+                    <input type="hidden" id="finderDiameter" value="r16-18" />
+                    <div class="calc-seg-group" id="finderDiameterGroup" role="group" aria-label="Выбор диаметра колеса">
+                      <button type="button" class="calc-seg-btn" data-val="r13-15">R13–15</button>
+                      <button type="button" class="calc-seg-btn is-active" data-val="r16-18">R16–18</button>
+                      <button type="button" class="calc-seg-btn" data-val="r19-20">R19–20</button>
+                      <button type="button" class="calc-seg-btn" data-val="r21-23">R21–23</button>
+                      <button type="button" class="calc-seg-btn" data-val="moto">Мото</button>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="finderIssue">Операция по прайс-листу</label>
+                    <select class="field-select calc-select" id="finderIssue">
+                      <option value="dent">Правка внутренней полки и геометрии</option>
+                      <option value="crack">Сварка трещины / скола в аргоне (TIG)</option>
+                      <option value="sidewall">Вулканизация бокового пореза или грыжи</option>
+                      <option value="runflat">Шиномонтаж RunFlat / низкий профиль</option>
+                      <option value="balance">Балансировка со скрытием грузов</option>
+                      <option value="detailing">Детейлинг дисков и сатин-чернение</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <span class="field-label">Приоритет записи</span>
+                    <input type="hidden" id="finderUrgency" value="standard" />
+                    <div class="calc-toggle-pair" id="finderUrgencyGroup" role="group" aria-label="Приоритет записи">
+                      <button type="button" class="calc-seg-btn is-active" data-val="standard">Планово · без наценки</button>
+                      <button type="button" class="calc-seg-btn" data-val="express">Срочно сегодня · +15%</button>
+                    </div>
+                  </div>
+                </form>
+
+                <div class="finder-result--dark" id="finderResult" aria-live="polite">
+                  <div class="calc-res-top">
+                    <div id="finderResPrice" class="calc-price-big">1 500 ₽</div>
+                    <span class="calc-time-pill mono" id="finderResTime">ВРЕМЯ: 45 мин</span>
+                  </div>
+                  <p id="finderResNote" class="calc-res-note"></p>
+                  <div class="calc-res-actions">
+                    <a href="project.html?id=alloy-straightening" id="finderResLink" class="btn-white-solid">Таблица всех цен →</a>
+                    <a href="#booking" class="btn-ghost-dark">Зафиксировать цену</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Тёмная инженерная схема-карта проезда по ул. Артиллерийской -->
-          <div class="map-card">
-            <div class="map-header mono">
-              <span>СХЕМА ПОДЪЕЗДА · ЧЕЛЯБИНСК, АРТИЛЛЕРИЙСКАЯ 43/1</span>
-              <span>GPS 55.1725, 61.4259</span>
+      <!-- ЧАСТЫЕ ВОПРОСЫ (FAQ) С ПЛЮСИКАМИ -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="bento-surface">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Частые вопросы</h2>
+                <p class="section-desc" style="margin-top:10px;">
+                  Нажмите на любой вопрос с плюсиком, чтобы развернуть ответ мастера.
+                </p>
+              </div>
+              <a href="faq.html" class="btn-white-outline">Все 8 вопросов базы знаний →</a>
+            </div>
+            <div class="faq-list" id="homeFaqList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ЗАПИСЬ И КАРТА OPENSTREETMAP БЕЗ РЕКЛАМЫ -->
+      <section class="section" id="booking">
+        <div class="container">
+          <div class="bento-surface">
+            <div class="section-head">
+              <h2 class="section-title">Запись и карта проезда</h2>
+              <p class="section-desc">
+                Автоквартал Южный, Проектируемый проезд, 14, бокс 3 · Удобный заезд с магистрали · Ежедневно 09:00–21:00.
+              </p>
             </div>
 
-            <div class="map-viewport">
-              <svg class="route-map-svg" viewBox="0 0 620 420" fill="none" role="img" aria-label="Схема проезда к мастерской Ремонт колес на улице Артиллерийской, 43/1 в Челябинске">
-                <!-- Координатная сетка -->
-                <rect width="620" height="420" fill="#0C0E11" />
-                <g stroke="rgba(142,164,184,0.06)" stroke-width="1">
-                  <line x1="0" y1="70" x2="620" y2="70" />
-                  <line x1="0" y1="140" x2="620" y2="140" />
-                  <line x1="0" y1="210" x2="620" y2="210" />
-                  <line x1="0" y1="280" x2="620" y2="280" />
-                  <line x1="0" y1="350" x2="620" y2="350" />
-                  <line x1="90" y1="0" x2="90" y2="420" />
-                  <line x1="190" y1="0" x2="190" y2="420" />
-                  <line x1="290" y1="0" x2="290" y2="420" />
-                  <line x1="390" y1="0" x2="390" y2="420" />
-                  <line x1="490" y1="0" x2="490" y2="420" />
-                </g>
+            <div class="booking-grid">
+              <form class="booking-form-card booking-form" data-reveal>
+                <div class="field-group">
+                  <label class="field-label" for="bookName">Ваше имя</label>
+                  <input class="field-input" id="bookName" type="text" placeholder="Например, Алексей" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="bookPhone">Телефон для связи</label>
+                  <input class="field-input" id="bookPhone" type="tel" placeholder="+7 (___) ___-__-__" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="bookService">Задача по колесу</label>
+                  <select class="field-select" id="bookService">
+                    <option>Правка литого / кованого диска</option>
+                    <option>Аргонно-дуговая сварка трещины (TIG)</option>
+                    <option>Алмазная проточка / Порошковая окраска</option>
+                    <option>Шиномонтаж и балансировка R13–R23</option>
+                    <option>Ремонт бокового пореза / грыжи</option>
+                    <option>Правка мото-диска</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="bookNote">Диаметр (R) и комментарий</label>
+                  <textarea class="field-textarea" id="bookNote" rows="2" placeholder="Например: R20, бьёт внутренняя полка на 100 км/ч"></textarea>
+                </div>
+                <button type="submit" class="btn-black magnetic-btn" style="width:100%;">Отправить заявку в бокс</button>
+                <div class="form-status" aria-live="polite" style="font-size:0.86rem; font-weight:600;"></div>
+              </form>
 
-                <!-- Квартальная застройка (технические контуры зданий) -->
-                <g fill="#14181E" stroke="rgba(243,245,247,0.07)" stroke-width="1">
-                  <rect x="42" y="108" width="145" height="68" rx="4" />
-                  <rect x="42" y="204" width="138" height="92" rx="4" />
-                  <rect x="296" y="106" width="128" height="54" rx="4" />
-                  <rect x="446" y="106" width="130" height="76" rx="4" />
-                  <rect x="304" y="294" width="142" height="64" rx="4" />
-                  <rect x="468" y="264" width="108" height="94" rx="4" />
-                  <!-- Целевой корпус 43/1 -->
-                  <rect x="302" y="198" width="96" height="52" rx="4" fill="#1C212A" stroke="#C8824B" stroke-width="1.6" />
-                </g>
-
-                <!-- Второстепенные проезды и перекрёстки -->
-                <!-- Проспект Победы (северная магистраль) -->
-                <path d="M 0 72 L 620 84" stroke="#1E242D" stroke-width="22" />
-                <path d="M 0 72 L 620 84" stroke="rgba(243,245,247,0.16)" stroke-width="1" stroke-dasharray="8 8" />
-
-                <!-- Улица Первой Пятилетки (южная поперечная) -->
-                <path d="M 0 364 L 620 378" stroke="#1B2028" stroke-width="16" />
-                <path d="M 0 364 L 620 378" stroke="rgba(243,245,247,0.12)" stroke-width="1" stroke-dasharray="6 6" />
-
-                <!-- Улица Горького (параллельная справа) -->
-                <path d="M 592 0 L 574 420" stroke="#181C23" stroke-width="14" />
-
-                <!-- Главная ось: УЛИЦА АРТИЛЛЕРИЙСКАЯ -->
-                <path d="M 244 0 L 232 420" stroke="#232A34" stroke-width="26" />
-                <path d="M 244 0 L 232 420" stroke="rgba(142,164,184,0.38)" stroke-width="1.2" stroke-dasharray="9 7" />
-
-                <!-- Подъездной карман к Артиллерийской 43/1 -->
-                <path d="M 238 224 L 302 224" stroke="#C8824B" stroke-width="4" stroke-linecap="round" />
-                <path d="M 241 78 L 238 224" stroke="rgba(200,130,75,0.55)" stroke-width="2.5" stroke-dasharray="5 4" />
-
-                <!-- Маркер мастерской 43/1 -->
-                <circle cx="328" cy="224" r="24" fill="rgba(200,130,75,0.18)" />
-                <circle cx="328" cy="224" r="11" fill="#C8824B" />
-                <circle cx="328" cy="224" r="4" fill="#0E1013" />
-
-                <!-- Выноска мастерской -->
-                <g transform="translate(352, 198)">
-                  <rect x="0" y="0" width="212" height="52" rx="6" fill="rgba(14,16,19,0.92)" stroke="rgba(200,130,75,0.55)" stroke-width="1.2" />
-                  <text x="12" y="21" fill="#F3F5F7" font-family="Golos Text, sans-serif" font-weight="600" font-size="12.5">Ремонт колес · 43/1</text>
-                  <text x="12" y="39" fill="#C8824B" font-family="JetBrains Mono, monospace" font-size="10">БОКС ПРАВКИ ДИСКОВ И TIG</text>
-                </g>
-
-                <!-- Подписи улиц -->
-                <text x="26" y="60" fill="#9AA6B2" font-family="JetBrains Mono, monospace" font-size="10.5">ПРОСПЕКТ ПОБЕДЫ →</text>
-                <text x="26" y="352" fill="#67727E" font-family="JetBrains Mono, monospace" font-size="10">УЛ. ПЕРВОЙ ПЯТИЛЕТКИ</text>
-                <text x="220" y="168" fill="#F3F5F7" font-family="JetBrains Mono, monospace" font-size="10.5" transform="rotate(-88 220 168)">УЛ. АРТИЛЛЕРИЙСКАЯ</text>
-
-                <!-- Масштабная линейка и Север -->
-                <g transform="translate(24, 388)">
-                  <line x1="0" y1="10" x2="72" y2="10" stroke="#8EA4B8" stroke-width="1.5" />
-                  <line x1="0" y1="5" x2="0" y2="15" stroke="#8EA4B8" stroke-width="1.5" />
-                  <line x1="72" y1="5" x2="72" y2="15" stroke="#8EA4B8" stroke-width="1.5" />
-                  <text x="82" y="14" fill="#8EA4B8" font-family="JetBrains Mono, monospace" font-size="9.5">100 М · N↑</text>
-                </g>
-              </svg>
-            </div>
-
-            <div class="map-footer">
-              <span class="mono map-note">ОРИЕНТИР: УЧАСТОК МЕЖДУ ПР. ПОБЕДЫ И УЛ. ПЕРВОЙ ПЯТИЛЕТКИ, ЗАЕЗД С УЛ. АРТИЛЛЕРИЙСКОЙ</span>
+              <div class="map-card" data-reveal>
+                <iframe
+                  class="map-frame"
+                  title="Карта проезда без рекламы: Автоквартал Южный"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=37.6410%2C55.7025%2C37.6655%2C55.7145&amp;layer=mapnik&amp;marker=55.7088%2C37.6534"
+                  loading="lazy">
+                </iframe>
+                <div class="map-info-bar">
+                  <span><strong>Автоквартал Южный, Проектируемый проезд, 14, бокс 3</strong></span>
+                  <a href="tel:+79000004812" class="mono" style="font-weight:700;">+7 (900) 000-48-12</a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <!-- Спокойный информационный подвал -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="footer-title">Ремонт колес</span>
-        <span class="mono footer-meta">г. Челябинск, ул. Артиллерийская, 43/1 · Ежедневно 09:00–20:00</span>
-      </div>
-      <div class="footer-links mono">
-        <a href="tel:+79124757767">+7 (912) 475-77-67</a>
-        <span>·</span>
-        <a href="tel:+79634668811">+7 (963) 466-88-11</a>
-        <span>·</span>
-        <a href="https://vk.com/litiye_diski" target="_blank" rel="noopener noreferrer">vk.com/litiye_diski</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ВЫЕЗЖАЮЩАЯ ИНЖЕНЕРНАЯ ПАНЕЛЬ ОПЕРАЦИИ (Product Story Drawer) -->
-  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-  <aside class="story-drawer" id="storyDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
-    <div class="drawer-topbar">
-      <div class="drawer-meta-tags">
-        <span class="mono drawer-op-code" id="drawerCode">OP-01</span>
-        <span class="drawer-category" id="drawerCategory">Геометрия дисков</span>
-      </div>
-      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Закрыть технологическую карту">
-        <span class="mono">ESC ✕</span>
-      </button>
-    </div>
-
-    <div class="drawer-scroll" id="drawerScrollContainer">
-      <div class="drawer-schematic" id="drawerSchematic" aria-hidden="true"></div>
-
-      <h2 class="drawer-title" id="drawerTitle">Осевая и радиальная правка литых дисков</h2>
-      <p class="drawer-subtitle" id="drawerSubtitle"></p>
-
-      <div class="drawer-specs-row">
-        <div class="drawer-spec-box">
-          <span class="mono ds-label">ДОПУСК / РЕЖИМ</span>
-          <span class="mono ds-val accent-ice" id="drawerTolerance">≤ 0.3 мм</span>
+    <footer class="site-footer">
+      <div class="footer-board">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand-lockup brand-lockup--light" aria-label="Ремонт колес Studio">
+              <span class="brand-emblem">
+                <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.4" />
+                  <circle cx="24" cy="24" r="17.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7" />
+                  <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                    <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" />
+                    <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(72 24 24)" />
+                    <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(144 24 24)" />
+                    <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(216 24 24)" />
+                    <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(288 24 24)" />
+                  </g>
+                  <circle cx="24" cy="24" r="6.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" />
+                  <g fill="currentColor">
+                    <circle cx="24" cy="20.2" r="0.95" />
+                    <circle cx="24" cy="20.2" r="0.95" transform="rotate(72 24 24)" />
+                    <circle cx="24" cy="20.2" r="0.95" transform="rotate(144 24 24)" />
+                    <circle cx="24" cy="20.2" r="0.95" transform="rotate(216 24 24)" />
+                    <circle cx="24" cy="20.2" r="0.95" transform="rotate(288 24 24)" />
+                  </g>
+                  <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-title-row">
+                  <span class="brand-name">РЕМОНТ КОЛЕС</span>
+                  <span class="brand-pill">STUDIO</span>
+                </span>
+                <span class="brand-sub mono">ПРАВКА · АРГОН TIG · ДЕТЕЙЛИНГ</span>
+              </span>
+            </a>
+            <p style="margin-top:16px; font-size:0.86rem; color:rgba(255,255,255,0.65); max-width:320px;">
+              Профильная колёсная студия: восстановление геометрии дисков, сварка в аргоне TIG, алмазная проточка и шиномонтаж.
+            </p>
+          </div>
+          <div>
+            <div class="footer-col-title">Навигация</div>
+            <div class="footer-links">
+              <a href="index.html">Главная</a>
+              <a href="catalog.html">Каталог (12 услуг)</a>
+              <a href="about.html">О студии</a>
+              <a href="faq.html">Частые вопросы (FAQ)</a>
+              <a href="contacts.html">Контакты</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Ветки каталога</div>
+            <div class="footer-links">
+              <a href="catalog.html?cat=geometry">Правка и геометрия</a>
+              <a href="catalog.html?cat=welding">Аргонная сварка TIG</a>
+              <a href="catalog.html?cat=tires">Шиномонтаж и хранение</a>
+              <a href="catalog.html?cat=tire-repair">Ремонт боковых порезов</a>
+              <a href="catalog.html?cat=detailing">Детейлинг и проточка</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title">Контакты</div>
+            <div class="footer-links">
+              <a href="tel:+79000004812" class="mono">+7 (900) 000-48-12</a>
+              <a href="mailto:studio@wheellab-demo.ru">studio@wheellab-demo.ru</a>
+              <span>Автоквартал Южный, Проектируемый проезд, 14, бокс 3</span>
+              <span>Ежедневно 09:00–21:00</span>
+            </div>
+          </div>
         </div>
-        <div class="drawer-spec-box">
-          <span class="mono ds-label">ДЛИТЕЛЬНОСТЬ</span>
-          <span class="mono ds-val" id="drawerDuration">40–90 мин</span>
-        </div>
-        <div class="drawer-spec-box">
-          <span class="mono ds-label">ОРИЕНТИР ЦЕНЫ</span>
-          <span class="mono ds-val accent-copper" id="drawerPrice">от 1 200 ₽</span>
+        <div class="footer-bottom">
+          <span>© 2026 Ремонт колес · Studio</span>
         </div>
       </div>
+    </footer>
+  </div>
 
-      <div class="drawer-block">
-        <h3 class="mono drawer-block-title">01 // ИНЖЕНЕРНЫЙ ПРОТОКОЛ ОПЕРАЦИИ</h3>
-        <ol class="drawer-steps" id="drawerSteps"></ol>
-      </div>
-
-      <div class="drawer-block">
-        <h3 class="mono drawer-block-title">02 // ОБОРУДОВАНИЕ, СПЛАВЫ И МАТЕРИАЛЫ</h3>
-        <div class="drawer-equip-tags" id="drawerEquip"></div>
-      </div>
-
-      <div class="drawer-block drawer-impact-box">
-        <h3 class="mono drawer-block-title">03 // РЕСУРС ПОДВЕСКИ И БЕЗОПАСНОСТЬ НА ТРАССЕ</h3>
-        <p class="drawer-impact-text" id="drawerImpact"></p>
-      </div>
-    </div>
-
-    <div class="drawer-footer">
-      <a href="tel:+79124757767" class="btn btn-primary drawer-cta">
-        <span>Позвонить мастеру: +7 (912) 475-77-67</span>
+  <!-- НИЖНЯЯ ГОРИЗОНТАЛЬНАЯ ПЛАВАЮЩАЯ ДОК-ПАНЕЛЬ С КАТЯЩИМСЯ КОЛЕСОМ -->
+  <div class="bottom-dock-wrap">
+    <nav class="bottom-dock" aria-label="Нижняя навигация">
+      <a href="index.html" class="dock-brand" aria-label="На главную">
+        <svg width="22" height="22" viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.4" />
+          <circle cx="24" cy="24" r="17.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7" />
+          <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" />
+            <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(72 24 24)" />
+            <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(144 24 24)" />
+            <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(216 24 24)" />
+            <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(288 24 24)" />
+          </g>
+          <circle cx="24" cy="24" r="6.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" />
+          <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+        </svg>
       </a>
-      <a href="https://vk.com/litiye_diski" target="_blank" rel="noopener noreferrer" class="btn btn-secondary drawer-vk-cta mono">
-        <span>Фото в ВК ↗</span>
-      </a>
-    </div>
-  </aside>
 
-  <script src="app.js" defer></script>
+      <div class="dock-nav-area" id="dockNavArea">
+        <span class="dock-pill-bg" id="dockPillBg" aria-hidden="true"></span>
+        <a href="index.html" class="dock-link is-active">Главная</a>
+        <a href="catalog.html" class="dock-link">Каталог</a>
+        <a href="about.html" class="dock-link">Студия</a>
+        <a href="faq.html" class="dock-link">FAQ</a>
+        <a href="contacts.html" class="dock-link">Контакты</a>
+        <div class="dock-wheel-track" aria-hidden="true">
+          <div class="dock-track-fill" id="dockTrackFill"></div>
+          <svg class="dock-wheel" id="dockWheel" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" fill="#17181C" />
+            <circle cx="32" cy="32" r="29" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="4.2 3.2" />
+            <circle cx="32" cy="32" r="24.5" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+            <circle cx="32" cy="32" r="21" fill="#0D0D0D" stroke="#FFFFFF" stroke-width="2.6" />
+            <g stroke="#F2F3F5" stroke-width="2.1" stroke-linecap="round">
+              <path d="M30.2 25.5L27.5 11.8M33.8 25.5L36.5 11.8" />
+              <path d="M30.2 25.5L27.5 11.8M33.8 25.5L36.5 11.8" transform="rotate(72 32 32)" />
+              <path d="M30.2 25.5L27.5 11.8M33.8 25.5L36.5 11.8" transform="rotate(144 32 32)" />
+              <path d="M30.2 25.5L27.5 11.8M33.8 25.5L36.5 11.8" transform="rotate(216 32 32)" />
+              <path d="M30.2 25.5L27.5 11.8M33.8 25.5L36.5 11.8" transform="rotate(288 32 32)" />
+            </g>
+            <circle cx="32" cy="32" r="6" fill="#FFFFFF" />
+            <g fill="#0D0D0D">
+              <circle cx="32" cy="28.2" r="1.15" />
+              <circle cx="32" cy="28.2" r="1.15" transform="rotate(72 32 32)" />
+              <circle cx="32" cy="28.2" r="1.15" transform="rotate(144 32 32)" />
+              <circle cx="32" cy="28.2" r="1.15" transform="rotate(216 32 32)" />
+              <circle cx="32" cy="28.2" r="1.15" transform="rotate(288 32 32)" />
+            </g>
+            <circle cx="32" cy="32" r="1.2" fill="#0D0D0D" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="dock-actions">
+        <button type="button" class="dock-icon-btn" data-open-catalog aria-label="Быстрое меню разделов">
+          <svg width="22" height="22" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="2.4" />
+            <circle cx="24" cy="24" r="17.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.7" />
+            <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" />
+              <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(72 24 24)" />
+              <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(144 24 24)" />
+              <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(216 24 24)" />
+              <path d="M22.3 17.7L20.2 6.9M25.7 17.7L27.8 6.9" transform="rotate(288 24 24)" />
+            </g>
+            <circle cx="24" cy="24" r="6.5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+          </svg>
+        </button>
+        <a href="#booking" class="dock-cta">Запись</a>
+      </div>
+    </nav>
+  </div>
+
+  <script src="vendor/lenis/lenis.min.js"></script>
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="vendor/studio-stack.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

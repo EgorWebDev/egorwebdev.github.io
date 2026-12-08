@@ -57,10 +57,10 @@ const GLSL_NOISE_CHUNK = /* glsl */ `
 `;
 
 /* ==========================================================================
-   CANVAS TEXTURE BUILDER FOR 3D CINEMA FILMSTRIP (5 REAL CASES)
+   CANVAS TEXTURE BUILDER FOR 3D CINEMA FILMSTRIP (6 REAL CASES)
    ========================================================================== */
 function createFilmstripTexture() {
-  const width = 2560;
+  const width = 3072;
   const height = 512;
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -103,6 +103,12 @@ function createFilmstripTexture() {
       label: "VPN · WIREGUARD",
       src: null,
       bg: "#0b090c",
+    },
+    {
+      index: "06",
+      label: "РЕМОНТ КОЛЕС · STUDIO",
+      src: "./img/cases/wheels_hero.jpg",
+      bg: "#141418",
     },
   ];
 
